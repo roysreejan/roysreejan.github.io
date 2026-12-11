@@ -25,6 +25,7 @@
   --accent-pale: #8dffad;
   --glow: rgb(0 255 65 / 0.14);
   --cyan-text: #67e8f9;
+  --sky-text: #38bdf8;
   --online: #00ff41;
   --danger: #f87171;
   color-scheme: dark;
@@ -52,6 +53,7 @@
   --accent-pale: #004f94;
   --glow: rgb(0 98 184 / 0.12);
   --cyan-text: #0e7490;
+  --sky-text: #0369a1;
   --online: #0066cc;
   --danger: #dc2626;
   color-scheme: light;
@@ -80,6 +82,7 @@
     --accent-pale: #004f94;
     --glow: rgb(0 98 184 / 0.12);
     --cyan-text: #0e7490;
+    --sky-text: #0369a1;
     --online: #0066cc;
     --danger: #dc2626;
     color-scheme: light;
@@ -112,6 +115,7 @@
   --color-glow: var(--glow);
   --color-accent-pale: var(--accent-pale);
   --color-cyan-text: var(--cyan-text);
+  --color-sky-text: var(--sky-text);
   --color-online: var(--online);
   --color-danger: var(--danger);
 }

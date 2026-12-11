@@ -1,4 +1,4 @@
-# sreejan.dev
+# sreejanroy.dev
 
 Personal portfolio of **Sreejan Roy**, Junior Software Engineer — live at
 [sreejanroy.me](https://sreejanroy.me).

@@ -1,4 +1,5 @@
 import { profile } from "@/content/profile";
+import { newTabProps } from "@/lib/link";
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -15,7 +16,7 @@ export function Footer() {
               {s.label}
             </a>
           ))}
-        <a href={profile.resume} className="text-muted hover:text-heading">
+        <a href={profile.resume} {...newTabProps(profile.resume)} className="text-muted hover:text-heading">
           Résumé
         </a>
         <a href="#top" className="text-muted hover:text-heading">

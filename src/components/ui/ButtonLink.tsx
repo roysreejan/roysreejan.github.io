@@ -1,5 +1,6 @@
 import type { ComponentProps } from "react";
 import { cn } from "@/lib/cn";
+import { newTabProps } from "@/lib/link";
 import { Icon, type IconName } from "./Icon";
 
 const variants = {
@@ -13,13 +14,12 @@ type Props = ComponentProps<"a"> & {
   icon?: IconName;
 };
 
-/** Pill-shaped link styled as a button. External links open in a new tab. */
+/** Pill-shaped link styled as a button. External links and PDFs open in a new tab (unless it is a download). */
 export function ButtonLink({ variant = "primary", icon, className, children, href = "#", ...rest }: Props) {
-  const external = href.startsWith("http");
   return (
     <a
       href={href}
-      {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
+      {...(rest.download ? {} : newTabProps(href))}
       className={cn(
         "inline-flex min-h-11 items-center justify-center gap-2.5 rounded-full px-6 py-3.5 text-[15px] font-medium transition-colors duration-200",
         variants[variant],

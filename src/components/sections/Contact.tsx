@@ -2,6 +2,7 @@ import { CopyButton } from "@/components/ui/CopyButton";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { Reveal } from "@/components/ui/Reveal";
 import { profile } from "@/content/profile";
+import { newTabProps } from "@/lib/link";
 
 const links: { label: string; value: string; href: string; icon: IconName }[] = [
   { label: "Email", value: profile.email, href: `mailto:${profile.email}`, icon: "mail" },
@@ -14,7 +15,9 @@ const links: { label: string; value: string; href: string; icon: IconName }[] = 
 export function Contact() {
   return (
     <section id="contact" className="mx-auto max-w-6xl px-5 py-24 md:px-10 xl:px-0 md:py-32">
-      <div className="grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
+      {/* Both columns stretch to the same height; on large screens the link rows share it evenly,
+          so the list starts level with the eyebrow and ends level with the location line. */}
+      <div className="grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:items-stretch lg:gap-20">
         <Reveal className="flex flex-col gap-6">
           <span className="font-mono text-xs tracking-[0.09em] text-accent-soft uppercase">04 · contact</span>
           <h2 className="font-display text-6xl leading-[1] font-medium tracking-[-0.035em] text-heading md:text-[80px]">
@@ -39,14 +42,14 @@ export function Contact() {
           </p>
         </Reveal>
 
-        <Reveal>
-          <ul className="border-t border-line">
+        <Reveal className="lg:h-full">
+          <ul className="flex flex-col border-t border-line lg:h-full">
             {links.map((l) => (
-              <li key={l.label} className="border-b border-line">
+              <li key={l.label} className="flex border-b border-line lg:flex-1">
                 <a
                   href={l.href}
-                  {...(l.href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}
-                  className="group flex min-h-16 items-center gap-4 py-4 transition-colors"
+                  {...newTabProps(l.href)}
+                  className="group flex min-h-16 flex-1 items-center gap-4 py-4 transition-colors"
                 >
                   <span className="grid size-10 shrink-0 place-items-center rounded-xl border border-line text-soft transition-colors group-hover:border-accent group-hover:text-accent-soft">
                     <Icon name={l.icon} size={18} />

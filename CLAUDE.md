@@ -1,6 +1,6 @@
 @AGENTS.md
 
-# CLAUDE.md — sreejan.dev portfolio
+# CLAUDE.md — sreejanroy.dev portfolio
 
 Personal portfolio of Sreejan Roy. Next.js (App Router) + TypeScript + Tailwind CSS v4,
 statically exported and hosted on GitHub Pages at **https://sreejanroy.me**.

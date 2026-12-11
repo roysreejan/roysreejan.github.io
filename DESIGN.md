@@ -1,4 +1,4 @@
-# DESIGN.md — sreejan.dev design system
+# DESIGN.md — sreejanroy.dev design system
 
 The single reference for how this portfolio looks and moves. Follow it for every new section,
 component or tweak. If a change needs something not covered here, add it here first.
@@ -42,7 +42,8 @@ How theming works
 | `faint` | `#6E6E85` | `#8A9BAD` | Decorative text only (marquee, placeholders) |
 | `accent-soft` | `#00FF41` | `#0062B8` | Accent-coloured TEXT: eyebrows, active tab, links on hover, focus ring |
 | `accent-pale` | `#8DFFAD` | `#004F94` | Text on accent-tinted pills |
-| `cyan-text` | `#67E8F9` | `#0E7490` | Cyan chip text |
+| `cyan-text` | `#67E8F9` | `#0E7490` | React chip text |
+| `sky-text` | `#38BDF8` | `#0369A1` | Tailwind chip text |
 | `online` / `danger` | `#00FF41` / `#F87171` | `#0066CC` / `#DC2626` | Status dot / errors |
 | `glow` | green 14% | blue 12% |
 | `accent` | `#00FF41` | `#0062B8` | Primary buttons, highlight tile, terminal cursor, ✦, active underline |
@@ -166,7 +167,8 @@ Tags
   small text links (`Live demo ↗`, `Code ↗`). Add projects in `src/content/projects.ts` only.
 - **Contact:** no form or message service. Big heading, one line of copy, the email as a large
   underlined link + `CopyButton`, location; on the right a bordered list of link rows
-  (icon · mono label · value · ↗).
+  (icon · mono label · value · ↗). On large screens the list stretches to the left column's
+  height (rows share it evenly), so its top and bottom borders line up with the left column.
 
 ## 6. 3D & motion
 
