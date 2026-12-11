@@ -1,6 +1,8 @@
 import { CopyButton } from "@/components/ui/CopyButton";
+import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { Reveal } from "@/components/ui/Reveal";
+import { Section } from "@/components/ui/Section";
 import { profile } from "@/content/profile";
 import { newTabProps } from "@/lib/link";
 
@@ -14,13 +16,13 @@ const links: { label: string; value: string; href: string; icon: IconName }[] = 
 
 export function Contact() {
   return (
-    <section id="contact" className="mx-auto max-w-6xl px-5 py-24 md:px-10 xl:px-0 md:py-32">
+    <Section id="contact">
       {/* Both columns stretch to the same height; on large screens the link rows share it evenly,
           so the list starts level with the eyebrow and ends level with the location line. */}
       <div className="grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:items-stretch lg:gap-20">
         <Reveal className="flex flex-col gap-6">
-          <span className="font-mono text-xs tracking-[0.09em] text-accent-soft uppercase">04 · contact</span>
-          <h2 className="font-display text-6xl leading-[1] font-medium tracking-[-0.035em] text-heading md:text-[80px]">
+          <Eyebrow>04 · contact</Eyebrow>
+          <h2 className="font-display text-6xl leading-none font-medium tracking-[-0.035em] text-heading md:text-[80px]">
             Let&apos;s build
             <br />
             something <span className="text-accent-soft">good.</span>
@@ -63,6 +65,6 @@ export function Contact() {
           </ul>
         </Reveal>
       </div>
-    </section>
+    </Section>
   );
 }

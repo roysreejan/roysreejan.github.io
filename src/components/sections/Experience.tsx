@@ -1,6 +1,8 @@
 import { ButtonLink } from "@/components/ui/ButtonLink";
+import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Icon } from "@/components/ui/Icon";
 import { Reveal } from "@/components/ui/Reveal";
+import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { education, profile } from "@/content/profile";
 import { CalendarStack } from "./CalendarStack";
@@ -14,10 +16,7 @@ const SHORT: Record<string, string> = {
 export function Experience() {
   // When the calendar pins (wide + tall screens) its stage already adds room below, so no bottom padding.
   return (
-    <section
-      id="experience"
-      className="mx-auto max-w-6xl px-5 py-24 md:px-10 xl:px-0 md:py-32 [@media(min-width:1280px)_and_(min-height:800px)]:pb-0"
-    >
+    <Section id="experience" className="[@media(min-width:1280px)_and_(min-height:800px)]:pb-0">
       <CalendarStack
         intro={
           <div className="flex flex-col gap-6">
@@ -38,16 +37,16 @@ export function Experience() {
         }
         aside={<Education />}
       />
-    </section>
+    </Section>
   );
 }
 
 function Education() {
   return (
     <Reveal>
-      <h3 className="flex items-center gap-2.5 font-mono text-xs tracking-[0.09em] text-accent-soft uppercase">
+      <Eyebrow as="h3" className="flex items-center gap-2.5">
         <Icon name="graduation" size={16} /> Education
-      </h3>
+      </Eyebrow>
       <ol className="mt-3 border-t border-line">
         {education.map((e) => (
           <li key={e.degree} className="flex items-center justify-between gap-4 border-b border-line py-3">

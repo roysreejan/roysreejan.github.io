@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Reveal } from "@/components/ui/Reveal";
+import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { TiltCard } from "@/components/ui/TiltCard";
 import { profile, stats } from "@/content/profile";
@@ -10,7 +11,7 @@ const card = "rounded-3xl border border-line bg-surface";
 
 export function About() {
   return (
-    <section id="about" className="mx-auto max-w-6xl px-5 py-24 md:px-10 xl:px-0 md:py-32">
+    <Section id="about">
       <div className="grid items-end gap-8 lg:grid-cols-[1fr_1.3fr] lg:gap-16">
         <SectionHeading index="01" eyebrow="about">
           Front-end heart,
@@ -28,7 +29,7 @@ export function About() {
       <div className="mt-14 grid gap-4 md:grid-cols-[minmax(0,260px)_1fr] lg:grid-cols-[minmax(0,340px)_1fr]">
         <Reveal className="h-full">
           <TiltCard max={4} className={cn(card, "flex h-full flex-col gap-4 p-4")}>
-            <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-surface-2 md:aspect-auto md:min-h-[300px] md:flex-1 lg:min-h-[360px]">
+            <div className="relative aspect-4/5 overflow-hidden rounded-2xl bg-surface-2 md:aspect-auto md:min-h-75 md:flex-1 lg:min-h-90">
               <Image
                 src={profile.photo}
                 alt={`Portrait of ${profile.name}`}
@@ -56,7 +57,7 @@ export function About() {
                   <TiltCard
                     max={6}
                     className={cn(
-                      "flex h-full min-h-[132px] flex-col justify-between gap-4 rounded-3xl p-3 sm:min-h-[156px] sm:p-6 md:p-4 lg:p-6",
+                      "flex h-full min-h-33 flex-col justify-between gap-4 rounded-3xl p-3 sm:min-h-39 sm:p-6 md:p-4 lg:p-6",
                       hi ? "bg-accent" : "border border-line bg-surface",
                     )}
                   >
@@ -85,7 +86,7 @@ export function About() {
           <Reveal className="flex-1">
             <div className={cn(card, "flex h-full flex-col px-6 py-5 sm:px-7")}>
               <div className="flex items-baseline justify-between gap-4 pb-3">
-                <h3 className="font-display text-2xl font-medium tracking-[-0.025em] text-heading">Tech stack</h3>
+                <h3 className="font-display text-2xl font-medium tracking-tight text-heading">Tech stack</h3>
                 <span className="hidden font-mono text-xs tracking-[0.06em] text-subtle uppercase sm:inline">
                   bright = daily drivers
                 </span>
@@ -116,6 +117,6 @@ export function About() {
           </Reveal>
         </div>
       </div>
-    </section>
+    </Section>
   );
 }

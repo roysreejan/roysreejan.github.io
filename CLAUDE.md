@@ -35,11 +35,11 @@ src/
   app/            # routes & metadata only: layout.tsx, page.tsx, globals.css, icon.svg, robots.ts, sitemap.ts
   components/
     layout/       # TabBar (floating bottom nav — there is no top header), Footer
-    sections/     # One file per page section (Hero, About, Experience, Projects, Contact) + section-only parts (ProjectGrid, CalendarStack)
+    sections/     # One file per page section (Hero, About, Experience, Projects, Contact) + section-only parts (ProjectGrid, CalendarStack + CalendarPage, calendar.ts for its logic)
     three/        # WebGL / React Three Fiber code (client-only)
-    ui/           # Reusable primitives (ButtonLink, Icon, Reveal, TiltCard, SectionHeading, ProjectVisual, CopyButton, ThemeToggle)
+    ui/           # Reusable primitives (ButtonLink, Icon, Reveal, TiltCard, Section, SectionHeading, Eyebrow, ProjectVisual, CopyButton, ThemeToggle)
   content/        # ALL personal data (profile, experience, projects, skills) — typed TS objects
-  lib/            # Small helpers: cn, theme (client hook), theme-script (server-safe init script)
+  lib/            # Small helpers: cn, link (new-tab props), theme (client hook), theme-script (server-safe init script)
 public/
   CNAME           # custom domain for GitHub Pages — never delete
   images/         # site images

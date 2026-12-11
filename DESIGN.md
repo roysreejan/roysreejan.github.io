@@ -118,6 +118,8 @@ Headings end with a full stop (`Things I've built.`). The hero name ends with an
 | Component | Use |
 |---|---|
 | `ButtonLink` | Every CTA. Variants: `primary` (accent fill, main action), `light` (inverted heading colour), `ghost` (outline, secondary). Min height 44px. Max **one primary per view**. |
+| `Section` | Section shell: centred `max-w-6xl` column with the standard padding. Use it for every section except Hero. |
+| `Eyebrow` | Small uppercase mono accent label; used by `SectionHeading` and on its own (Contact, Education). |
 | `SectionHeading` | Eyebrow + h2 at the top of each section. |
 | `Reveal` | Wrap blocks that should fade/lift in on scroll. |
 | `TiltCard` | Pointer-following 3D tilt + spotlight for cards. `max` = tilt degrees (8 default, 4 for long cards). |

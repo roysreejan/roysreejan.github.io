@@ -1,10 +1,11 @@
 import { Reveal } from "@/components/ui/Reveal";
+import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ProjectGrid } from "./ProjectGrid";
 
 export function Projects() {
   return (
-    <section id="work" className="mx-auto max-w-6xl px-5 py-24 md:px-10 xl:px-0 md:py-32">
+    <Section id="work">
       <div className="flex flex-wrap items-end justify-between gap-6">
         <SectionHeading index="03" eyebrow="selected work">
           Things I&apos;ve built.
@@ -25,6 +26,6 @@ export function Projects() {
         </p>
         <ProjectGrid />
       </Reveal>
-    </section>
+    </Section>
   );
 }

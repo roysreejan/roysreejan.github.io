@@ -40,7 +40,7 @@ roysreejan.github.io/
 ├── public/                          # Static assets
 │   ├── images/
 │   │   ├── projects/                # Project screenshots
-│   │   └── sreejan.jpeg              # Profile photo
+│   │   └── sreejan.jpeg             # Profile photo
 │   ├── resume/
 │   │   └── Sreejan_Roy_CV.pdf       # Downloadable CV
 │   └── CNAME                        # Custom domain (do not delete)
@@ -63,7 +63,9 @@ roysreejan.github.io/
 │   │   │   ├── Hero.tsx             # Intro with 3D scene
 │   │   │   ├── About.tsx            # Summary and skills
 │   │   │   ├── Experience.tsx       # Career timeline and education
-│   │   │   ├── CalendarStack.tsx    # Date cards used by Experience
+│   │   │   ├── CalendarStack.tsx    # Scroll-pinned calendar used by Experience
+│   │   │   ├── CalendarPage.tsx     # One calendar page (design)
+│   │   │   ├── calendar.ts          # Calendar logic: constants, date parsing, hooks
 │   │   │   ├── Projects.tsx         # Work section
 │   │   │   ├── ProjectGrid.tsx      # Project cards grid
 │   │   │   └── Contact.tsx          # Email and social links
@@ -75,9 +77,11 @@ roysreejan.github.io/
 │   │   └── ui/                      # Reusable building blocks
 │   │       ├── ButtonLink.tsx       # Link styled as a button
 │   │       ├── CopyButton.tsx       # Copy to clipboard
+│   │       ├── Eyebrow.tsx          # Small uppercase accent label
 │   │       ├── Icon.tsx             # SVG icon set
 │   │       ├── ProjectVisual.tsx    # Project preview art
 │   │       ├── Reveal.tsx           # CSS-driven scroll reveal
+│   │       ├── Section.tsx          # Section wrapper (width and padding)
 │   │       ├── SectionHeading.tsx   # Section title block
 │   │       ├── ThemeToggle.tsx      # Dark / light switch
 │   │       └── TiltCard.tsx         # Pointer tilt effect

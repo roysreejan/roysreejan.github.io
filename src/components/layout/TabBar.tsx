@@ -50,7 +50,7 @@ export function TabBar() {
                 aria-current={isActive ? "location" : undefined}
                 className={cn(
                   "flex min-h-10 shrink-0 items-center rounded-xl px-2 text-[13px] font-medium transition-colors sm:px-4 sm:text-sm",
-                  isActive ? "bg-fg/[0.08] text-accent-soft" : "text-muted hover:text-heading",
+                  isActive ? "bg-fg/8 text-accent-soft" : "text-muted hover:text-heading",
                 )}
               >
                 {l.label}
@@ -58,7 +58,7 @@ export function TabBar() {
             );
           })}
           <span className="mx-0.5 h-6 w-px shrink-0 bg-line-strong sm:mx-1" aria-hidden="true" />
-          <ThemeToggle className="size-10 shrink-0 rounded-xl border-0 bg-transparent hover:bg-fg/[0.08]" />
+          <ThemeToggle className="size-10 shrink-0 rounded-xl border-0 bg-transparent hover:bg-fg/8" />
         </div>
       </nav>
     </>

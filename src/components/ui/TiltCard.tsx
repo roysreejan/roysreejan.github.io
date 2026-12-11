@@ -40,7 +40,7 @@ export function TiltCard({
   }
 
   return (
-    <div className="h-full [perspective:1200px]">
+    <div className="h-full perspective-distant">
       <motion.div
         onPointerMove={onMove}
         onPointerLeave={onLeave}

@@ -4,7 +4,7 @@ import type { ProjectVisual as Visual } from "@/content/projects";
 /** Top image of a project card (16:10): a real screenshot/photo, or an illustration for confidential work. */
 export function ProjectVisual({ visual }: { visual: Visual }) {
   return (
-    <div className="relative aspect-[16/10] overflow-hidden bg-surface-2">
+    <div className="relative aspect-16/10 overflow-hidden bg-surface-2">
       <Image
         src={visual.src}
         alt={visual.alt}

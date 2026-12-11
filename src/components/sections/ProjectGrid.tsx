@@ -46,7 +46,7 @@ export function ProjectGrid() {
               </div>
               <div className="flex flex-1 flex-col gap-3 p-5">
                 <span className="font-mono text-[11px] tracking-[0.12em] text-subtle uppercase">{p.label}</span>
-                <h3 className="font-display text-[22px] font-medium tracking-[-0.025em] text-heading">{p.title}</h3>
+                <h3 className="font-display text-[22px] font-medium tracking-tight text-heading">{p.title}</h3>
                 <p className="text-sm leading-relaxed text-muted">{p.description}</p>
                 <p className="font-mono text-xs text-subtle">{p.stack.join(" · ")}</p>
                 {p.links && (

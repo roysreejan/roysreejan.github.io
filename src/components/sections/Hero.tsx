@@ -38,12 +38,12 @@ export function Hero() {
     <section id="top" className="relative overflow-hidden pt-10 md:pt-16">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-20 right-[-10%] size-[760px] rounded-full bg-[radial-gradient(circle,var(--glow),transparent_65%)]"
+        className="pointer-events-none absolute -top-20 right-[-10%] size-190 rounded-full bg-[radial-gradient(circle,var(--glow),transparent_65%)]"
       />
 
       <div className="relative mx-auto grid max-w-7xl items-center gap-6 px-5 md:px-10 lg:grid-cols-[1.1fr_1fr] lg:gap-10">
         {/* 3D scene first on mobile, right column on desktop */}
-        <div className="relative order-first h-[300px] sm:h-[420px] lg:order-last lg:h-[560px]">
+        <div className="relative order-first h-75 sm:h-105 lg:order-last lg:h-140">
           <HeroSceneLazy />
           {chips.map((c) => (
             <span
@@ -75,7 +75,7 @@ export function Hero() {
               className="ml-2 inline-block h-[0.9em] w-[0.5em] animate-blink bg-accent align-[-0.08em] shadow-[0_0_12px_var(--glow)]"
             />
           </h1>
-          <p className="max-w-[560px] text-lg leading-[1.5] tracking-[-0.02em] text-muted md:text-[22px]">
+          <p className="max-w-140 text-lg leading-normal tracking-[-0.02em] text-muted md:text-[22px]">
             I build fast, accessible and good-looking web apps with <span className="text-heading">React</span>,{" "}
             <span className="text-heading">Next.js</span> and <span className="text-heading">TypeScript</span> — from Figma
             file to production.
@@ -106,7 +106,7 @@ export function Hero() {
       </div>
 
       {/* Infinite tech marquee */}
-      <div className="relative mt-16 overflow-hidden border-y border-line py-5 [mask-image:linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)]">
+      <div className="relative mt-16 overflow-hidden border-y border-line py-5 mask-[linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)]">
         <div className="flex w-max animate-marquee gap-12 font-display text-xl text-faint">
           {[...marquee, ...marquee].map((t, i) => (
             <span key={i} className="flex items-center gap-12" aria-hidden={i >= marquee.length}>
