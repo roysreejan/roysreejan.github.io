@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" role="img" aria-label="Illustration of an online store">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f172a"/><stop offset="1" stop-color="#1e293b"/></linearGradient><pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#334155"/></pattern><filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#000" flood-opacity="0.45"/></filter><radialGradient id="glow" cx="0.5" cy="0.55" r="0.6"><stop offset="0" stop-color="#f97316" stop-opacity="0.18"/><stop offset="1" stop-color="#f97316" stop-opacity="0"/></radialGradient><linearGradient id="hero" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4f46e5"/><stop offset="1" stop-color="#9333ea"/></linearGradient><clipPath id="win"><rect width="600" height="450" rx="14"/></clipPath></defs><rect width="960" height="600" fill="url(#bg)"/><rect width="960" height="600" fill="url(#dots)"/>
+<rect width="960" height="600" fill="url(#glow)"/>
+<g transform="translate(110 80)" filter="url(#sh)"><g clip-path="url(#win)">
+  <rect width="600" height="450" fill="#ffffff"/>
+  <rect x="0" y="0" width="600" height="36" fill="#f1f5f9"/><circle cx="20" cy="18" r="5" fill="#f87171"/><circle cx="36" cy="18" r="5" fill="#fbbf24"/><circle cx="52" cy="18" r="5" fill="#34d399"/>
+  <!-- nav -->
+  <rect x="24" y="54" width="70" height="14" rx="4" fill="#0f172a"/>
+  <rect x="150" y="50" width="250" height="24" rx="12" fill="#f1f5f9"/><circle cx="166" cy="62" r="5" fill="none" stroke="#94a3b8" stroke-width="2"/>
+  <path d="M528 54 h6 l5 18 h18 l4 -12 h-25" fill="none" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/><circle cx="545" cy="78" r="2.5" fill="#0f172a"/><circle cx="556" cy="78" r="2.5" fill="#0f172a"/>
+  <circle cx="566" cy="52" r="9" fill="#f97316"/><text x="566" y="56" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+  <!-- hero -->
+  <rect x="24" y="92" width="552" height="110" rx="12" fill="url(#hero)"/>
+  <rect x="48" y="118" width="170" height="16" rx="5" fill="#ffffff"/><rect x="48" y="142" width="120" height="9" rx="4" fill="#c7d2fe"/>
+  <rect x="48" y="164" width="90" height="24" rx="12" fill="#f97316"/>
+  <g transform="translate(410 102)"><circle cx="70" cy="45" r="44" fill="#ffffff" opacity="0.12"/>
+    <path d="M30 70 q0 -26 26 -30 l22 -12 q14 2 18 14 l18 8 q8 4 8 14 v6 h-92z" fill="#ffffff"/><rect x="28" y="70" width="96" height="10" rx="5" fill="#f97316"/></g>
+  <!-- products -->
+  <g font-family="Arial, sans-serif">
+    <g transform="translate(24 222)"><rect width="126" height="196" rx="12" fill="#f8fafc" stroke="#e2e8f0"/><rect x="10" y="10" width="106" height="100" rx="8" fill="#fee2e2"/>
+      <circle cx="63" cy="58" r="26" fill="none" stroke="#ef4444" stroke-width="7"/><rect x="34" y="52" width="10" height="20" rx="4" fill="#ef4444"/><rect x="82" y="52" width="10" height="20" rx="4" fill="#ef4444"/>
+      <rect x="10" y="122" width="80" height="8" rx="4" fill="#334155"/><text x="10" y="152" font-size="15" font-weight="700" fill="#0f172a">$59</text><rect x="10" y="164" width="106" height="22" rx="11" fill="#0f172a"/></g>
+    <g transform="translate(166 222)"><rect width="126" height="196" rx="12" fill="#f8fafc" stroke="#e2e8f0"/><rect x="10" y="10" width="106" height="100" rx="8" fill="#e0f2fe"/>
+      <rect x="44" y="30" width="38" height="60" rx="12" fill="#0ea5e9"/><rect x="50" y="40" width="26" height="40" rx="6" fill="#e0f2fe"/><rect x="56" y="22" width="14" height="10" rx="3" fill="#0284c7"/><rect x="56" y="88" width="14" height="10" rx="3" fill="#0284c7"/>
+      <rect x="10" y="122" width="70" height="8" rx="4" fill="#334155"/><text x="10" y="152" font-size="15" font-weight="700" fill="#0f172a">$129</text><rect x="10" y="164" width="106" height="22" rx="11" fill="#0f172a"/></g>
+    <g transform="translate(308 222)"><rect width="126" height="196" rx="12" fill="#f8fafc" stroke="#e2e8f0"/><rect x="10" y="10" width="106" height="100" rx="8" fill="#dcfce7"/>
+      <path d="M28 82 q2 -22 22 -26 l16 -10 q10 2 14 10 l14 6 q6 3 6 10 v10z" fill="#16a34a"/><rect x="26" y="82" width="76" height="8" rx="4" fill="#14532d"/>
+      <rect x="10" y="122" width="86" height="8" rx="4" fill="#334155"/><text x="10" y="152" font-size="15" font-weight="700" fill="#0f172a">$89</text><rect x="10" y="164" width="106" height="22" rx="11" fill="#f97316"/></g>
+    <g transform="translate(450 222)"><rect width="126" height="196" rx="12" fill="#f8fafc" stroke="#e2e8f0"/><rect x="10" y="10" width="106" height="100" rx="8" fill="#fef3c7"/>
+      <rect x="38" y="36" width="50" height="50" rx="8" fill="#f59e0b"/><rect x="50" y="24" width="26" height="16" rx="8" fill="none" stroke="#b45309" stroke-width="4"/>
+      <rect x="10" y="122" width="74" height="8" rx="4" fill="#334155"/><text x="10" y="152" font-size="15" font-weight="700" fill="#0f172a">$35</text><rect x="10" y="164" width="106" height="22" rx="11" fill="#0f172a"/></g>
+  </g>
+</g></g>
+<!-- floating cart -->
+<g transform="translate(640 300)" filter="url(#sh)" font-family="Arial, sans-serif">
+  <rect width="220" height="190" rx="16" fill="#ffffff"/>
+  <rect x="18" y="18" width="80" height="10" rx="5" fill="#0f172a"/>
+  <rect x="18" y="44" width="40" height="40" rx="8" fill="#dcfce7"/><rect x="68" y="50" width="90" height="8" rx="4" fill="#334155"/><rect x="68" y="66" width="50" height="7" rx="3.5" fill="#cbd5e1"/>
+  <rect x="18" y="94" width="40" height="40" rx="8" fill="#fee2e2"/><rect x="68" y="100" width="80" height="8" rx="4" fill="#334155"/><rect x="68" y="116" width="44" height="7" rx="3.5" fill="#cbd5e1"/>
+  <text x="18" y="164" font-size="13" fill="#64748b">Total</text><text x="98" y="165" font-size="15" font-weight="700" fill="#0f172a">$148</text>
+  <rect x="142" y="148" width="62" height="26" rx="13" fill="#f97316"/><path d="M164 161 l6 6 l12 -12" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>

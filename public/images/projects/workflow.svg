@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" role="img" aria-label="Illustration of a business workflow dashboard">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f172a"/><stop offset="1" stop-color="#1e293b"/></linearGradient><pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#334155"/></pattern><filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#000" flood-opacity="0.45"/></filter><radialGradient id="glow" cx="0.5" cy="0.5" r="0.6"><stop offset="0" stop-color="#14b8a6" stop-opacity="0.2"/><stop offset="1" stop-color="#14b8a6" stop-opacity="0"/></radialGradient><clipPath id="win"><rect width="660" height="440" rx="14"/></clipPath><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#94a3b8"/></marker></defs><rect width="960" height="600" fill="url(#bg)"/><rect width="960" height="600" fill="url(#dots)"/>
+<rect width="960" height="600" fill="url(#glow)"/>
+<g transform="translate(150 80)" filter="url(#sh)" font-family="Arial, sans-serif"><g clip-path="url(#win)">
+  <rect width="660" height="440" fill="#f8fafc"/>
+  <rect x="0" y="0" width="660" height="36" fill="#f1f5f9"/><circle cx="20" cy="18" r="5" fill="#f87171"/><circle cx="36" cy="18" r="5" fill="#fbbf24"/><circle cx="52" cy="18" r="5" fill="#34d399"/>
+  <!-- toolbar -->
+  <rect x="24" y="54" width="140" height="12" rx="5" fill="#0f172a"/>
+  <rect x="500" y="50" width="136" height="24" rx="12" fill="#0d9488"/><rect x="528" y="58" width="80" height="8" rx="4" fill="#fff"/>
+  <!-- pipeline -->
+  <g transform="translate(24 104)"><rect width="120" height="74" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/><rect width="6" height="74" rx="3" fill="#6366f1"/><circle cx="28" cy="26" r="10" fill="#6366f1" opacity="0.18"/><circle cx="28" cy="26" r="4" fill="#6366f1"/><rect x="46" y="21" width="56" height="9" rx="4.5" fill="#0f172a"/><rect x="18" y="48" width="84" height="7" rx="3.5" fill="#cbd5e1"/></g>
+  <g transform="translate(186 104)"><rect width="120" height="74" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/><rect width="6" height="74" rx="3" fill="#f59e0b"/><circle cx="28" cy="26" r="10" fill="#f59e0b" opacity="0.18"/><circle cx="28" cy="26" r="4" fill="#f59e0b"/><rect x="46" y="21" width="46" height="9" rx="4.5" fill="#0f172a"/><rect x="18" y="48" width="84" height="7" rx="3.5" fill="#cbd5e1"/></g>
+  <g transform="translate(348 104)"><rect width="120" height="74" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/><rect width="6" height="74" rx="3" fill="#0ea5e9"/><circle cx="28" cy="26" r="10" fill="#0ea5e9" opacity="0.18"/><circle cx="28" cy="26" r="4" fill="#0ea5e9"/><rect x="46" y="21" width="60" height="9" rx="4.5" fill="#0f172a"/><rect x="18" y="48" width="84" height="7" rx="3.5" fill="#cbd5e1"/></g>
+  <g transform="translate(510 104)"><rect width="120" height="74" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/><rect width="6" height="74" rx="3" fill="#16a34a"/><circle cx="28" cy="26" r="10" fill="#16a34a" opacity="0.18"/><circle cx="28" cy="26" r="4" fill="#16a34a"/><rect x="46" y="21" width="40" height="9" rx="4.5" fill="#0f172a"/><rect x="18" y="48" width="84" height="7" rx="3.5" fill="#cbd5e1"/></g>
+  <g stroke="#94a3b8" stroke-width="2" fill="none" marker-end="url(#arr)"><path d="M146 141 H182"/><path d="M308 141 H344"/><path d="M470 141 H506"/></g>
+  <!-- branch: rejected loop -->
+  <path d="M408 180 V206 Q408 216 398 216 H256 Q246 216 246 206 V182" fill="none" stroke="#f87171" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#arr)"/>
+  <!-- table -->
+  <rect x="24" y="240" width="400" height="176" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+  <rect x="40" y="256" width="120" height="9" rx="4.5" fill="#0f172a"/>
+  <g>
+    <circle cx="52" cy="292" r="10" fill="#c7d2fe"/><rect x="70" y="288" width="120" height="8" rx="4" fill="#334155"/><rect x="330" y="282" width="78" height="20" rx="10" fill="#dcfce7"/><rect x="346" y="289" width="46" height="6" rx="3" fill="#16a34a"/>
+    <circle cx="52" cy="332" r="10" fill="#fde68a"/><rect x="70" y="328" width="96" height="8" rx="4" fill="#334155"/><rect x="330" y="322" width="78" height="20" rx="10" fill="#fef3c7"/><rect x="346" y="329" width="46" height="6" rx="3" fill="#d97706"/>
+    <circle cx="52" cy="372" r="10" fill="#bae6fd"/><rect x="70" y="368" width="136" height="8" rx="4" fill="#334155"/><rect x="330" y="362" width="78" height="20" rx="10" fill="#e0f2fe"/><rect x="346" y="369" width="46" height="6" rx="3" fill="#0284c7"/>
+  </g>
+  <!-- chart -->
+  <rect x="440" y="240" width="196" height="176" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+  <rect x="456" y="256" width="90" height="9" rx="4.5" fill="#0f172a"/>
+  <g fill="#99f6e4"><rect x="462" y="340" width="20" height="56" rx="4"/><rect x="492" y="318" width="20" height="78" rx="4"/><rect x="522" y="350" width="20" height="46" rx="4"/><rect x="552" y="300" width="20" height="96" rx="4"/></g>
+  <rect x="582" y="286" width="20" height="110" rx="4" fill="#0d9488"/>
+</g></g>
+<!-- approval card -->
+<g transform="translate(680 360)" filter="url(#sh)">
+  <rect width="200" height="110" rx="16" fill="#ffffff"/>
+  <circle cx="36" cy="36" r="16" fill="#c7d2fe"/><rect x="62" y="26" width="100" height="9" rx="4.5" fill="#0f172a"/><rect x="62" y="42" width="70" height="7" rx="3.5" fill="#94a3b8"/>
+  <rect x="20" y="68" width="76" height="28" rx="14" fill="#16a34a"/><path d="M47 82 l5 5 l10 -11" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="104" y="68" width="76" height="28" rx="14" fill="#f1f5f9"/><path d="M136 76 l12 12 M148 76 l-12 12" stroke="#ef4444" stroke-width="3" stroke-linecap="round"/>
+</g>
+</svg>

@@ -1,0 +1,203 @@
+@import "tailwindcss";
+
+/* Design tokens — see DESIGN.md. Use these utilities (bg-ink, text-heading, text-muted…)
+   instead of raw hex values in components. Every colour is a theme variable: dark is the
+   default (:root), light comes from [data-theme="light"] or, without JS, the OS preference. */
+:root {
+  --ink: #0b0c0b;
+  --surface: #141614;
+  --surface-2: #1b1e1b;
+  --raised: #0f1a12;
+  --field: #0f110f;
+  --glass: rgb(20 22 20 / 0.72);
+  --line: rgb(255 255 255 / 0.08);
+  --line-strong: rgb(255 255 255 / 0.16);
+  --heading: #ffffff;
+  --fg: #e7e7ef;
+  --soft: #c9c9d6;
+  --muted: #a1a1b5;
+  --subtle: #9a9ab0;
+  --faint: #6e6e85;
+  --accent: #00ff41;
+  --accent-strong: #4dff7a;
+  --accent-ink: #04130a;
+  --accent-soft: #00ff41;
+  --accent-pale: #8dffad;
+  --glow: rgb(0 255 65 / 0.14);
+  --cyan-text: #67e8f9;
+  --online: #00ff41;
+  --danger: #f87171;
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --ink: #f8fafc;
+  --surface: #ffffff;
+  --surface-2: #f0f4f8;
+  --raised: #e4edf6;
+  --field: #f0f4f8;
+  --glass: rgb(248 250 252 / 0.82);
+  --line: #dbe4ee;
+  --line-strong: #ccd8e4;
+  --heading: #172433;
+  --fg: #172433;
+  --soft: #33475b;
+  --muted: #425466;
+  --subtle: #596a7c;
+  --faint: #8a9bad;
+  --accent: #0062b8;
+  --accent-strong: #00529a;
+  --accent-ink: #ffffff;
+  --accent-soft: #0062b8;
+  --accent-pale: #004f94;
+  --glow: rgb(0 98 184 / 0.12);
+  --cyan-text: #0e7490;
+  --online: #0066cc;
+  --danger: #dc2626;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    --ink: #f8fafc;
+    --surface: #ffffff;
+    --surface-2: #f0f4f8;
+    --raised: #e4edf6;
+    --field: #f0f4f8;
+    --glass: rgb(248 250 252 / 0.82);
+    --line: #dbe4ee;
+    --line-strong: #ccd8e4;
+    --heading: #172433;
+    --fg: #172433;
+    --soft: #33475b;
+    --muted: #425466;
+    --subtle: #596a7c;
+    --faint: #8a9bad;
+    --accent: #0062b8;
+    --accent-strong: #00529a;
+    --accent-ink: #ffffff;
+    --accent-soft: #0062b8;
+    --accent-pale: #004f94;
+    --glow: rgb(0 98 184 / 0.12);
+    --cyan-text: #0e7490;
+    --online: #0066cc;
+    --danger: #dc2626;
+    color-scheme: light;
+  }
+}
+
+/* `light:` / `dark:` variants for the rare theme-specific tweak. */
+@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-raised: var(--raised);
+  --color-field: var(--field);
+  --color-glass: var(--glass);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-heading: var(--heading);
+  --color-fg: var(--fg);
+  --color-soft: var(--soft);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-faint: var(--faint);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-glow: var(--glow);
+  --color-accent-pale: var(--accent-pale);
+  --color-cyan-text: var(--cyan-text);
+  --color-online: var(--online);
+  --color-danger: var(--danger);
+}
+
+@theme {
+  /* Theme-independent colours */
+  --color-cyan: #22d3ee;
+
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-float: float 5s ease-in-out infinite;
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  --animate-blink: blink 1s steps(1, end) infinite;
+
+  @keyframes blink {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+}
+
+@theme inline {
+  --font-sans: var(--font-space-grotesk), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: var(--font-space-grotesk), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 24px;
+  }
+  body {
+    @apply bg-ink font-sans text-fg antialiased;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    overflow-x: clip;
+  }
+  ::selection {
+    @apply bg-accent text-accent-ink;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent-soft;
+  }
+}
+
+/* Hero name typewriter: each letter is collapsed to zero size (so the cursor follows the text)
+   for an animation that lasts exactly until its turn (duration set inline in Hero.tsx). When the
+   animation ends the letter just falls back to its normal style — no fill-mode or display tricks,
+   which some mobile browsers leave stuck hidden. */
+@keyframes type-char {
+  from, to { font-size: 0; }
+}
+.type-char {
+  animation-name: type-char;
+  animation-timing-function: linear;
+}
+@media (prefers-reduced-motion: reduce) {
+  .type-char { animation: none; }
+}
+
+/* Scroll-driven reveal (progressive enhancement, see components/ui/Reveal.tsx). */
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: none; }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
