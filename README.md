@@ -40,7 +40,7 @@ roysreejan.github.io/
 ├── public/                          # Static assets
 │   ├── images/
 │   │   ├── projects/                # Project screenshots
-│   │   └── sreejan.png              # Profile photo
+│   │   └── sreejan.jpeg              # Profile photo
 │   ├── resume/
 │   │   └── Sreejan_Roy_CV.pdf       # Downloadable CV
 │   └── CNAME                        # Custom domain (do not delete)

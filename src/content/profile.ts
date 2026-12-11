@@ -11,7 +11,7 @@ export const profile = {
   phoneHref: "tel:+8801521526627",
   site: "https://sreejanroy.me",
   resume: "/resume/Sreejan_Roy_CV.pdf",
-  photo: "/images/sreejan.png",
+  photo: "/images/sreejan.jpeg",
   tagline:
     "I build fast, accessible and good-looking web apps with React, Next.js and TypeScript — from Figma file to production.",
   summary:
