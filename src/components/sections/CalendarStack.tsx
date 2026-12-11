@@ -308,9 +308,9 @@ function Page({
         <span className={cn(!latest && "hidden sm:inline")}>{latest ? "Latest" : job.role}</span>
       </div>
 
-      <div className="grid flex-1 content-start gap-4 p-5 sm:grid-cols-[140px_1fr] sm:content-stretch sm:gap-7 sm:p-7">
+      <div className="grid flex-1 content-start gap-4 p-5 sm:grid-cols-[168px_1fr] sm:content-stretch sm:gap-7 sm:p-7">
         {/* Date block — the "calendar" side of the page */}
-        <div className="flex flex-row items-end justify-between gap-4 border-b border-dashed border-line-strong pb-4 sm:flex-col sm:items-start sm:justify-start sm:border-r sm:border-b-0 sm:pr-6 sm:pb-0">
+        <div className="flex flex-row items-end justify-between gap-4 border-b border-dashed border-line-strong pb-4 sm:flex-col sm:items-start sm:justify-start sm:border-r sm:border-b-0 sm:pr-7 sm:pb-0">
           <div>
             <span className="block font-mono text-sm tracking-[0.12em] text-accent-soft uppercase">{month}</span>
             <span className="block font-display text-5xl leading-none font-medium sm:text-6xl tracking-[-0.04em] text-heading">

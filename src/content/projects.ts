@@ -77,20 +77,6 @@ export const projects: Project[] = [
     visual: { src: "/images/projects/workflow.svg", alt: "Illustration of a workflow pipeline with approvals and analytics" },
   },
   {
-    title: "Mini E-Commerce",
-    label: "Full-stack · 2025 · Live",
-    category: "personal",
-    description:
-      "A small store with a persistent cart, cart sidebar and validated checkout, backed by its own Express and MongoDB API for products and cart management.",
-    stack: ["Next.js", "TypeScript", "Zustand", "React Query", "Express.js", "MongoDB"],
-    visual: { src: "/images/projects/mini-ecommerce.jpg", alt: "Mini E-Commerce product grid with prices and add-to-cart buttons" },
-    links: {
-      live: "https://mini-e-com-console.vercel.app",
-      source: "https://github.com/roysreejan/mini-e-com-console",
-      api: "https://github.com/roysreejan/mini-e-com-core",
-    },
-  },
-  {
     title: "ShopNex",
     label: "Frontend · 2025 · Live",
     category: "personal",
@@ -127,6 +113,20 @@ export const projects: Project[] = [
     links: {
       live: "https://quantro.vercel.app/",
       source: "https://github.com/roysreejan/quantro",
+    },
+  },
+  {
+    title: "Mini E-Commerce",
+    label: "Full-stack · 2025 · Live",
+    category: "personal",
+    description:
+      "A small store with a persistent cart, cart sidebar and validated checkout, backed by its own Express and MongoDB API for products and cart management.",
+    stack: ["Next.js", "TypeScript", "Zustand", "React Query", "Express.js", "MongoDB"],
+    visual: { src: "/images/projects/mini-ecommerce.jpg", alt: "Mini E-Commerce product grid with prices and add-to-cart buttons" },
+    links: {
+      live: "https://mini-e-com-console.vercel.app",
+      source: "https://github.com/roysreejan/mini-e-com-console",
+      api: "https://github.com/roysreejan/mini-e-com-core",
     },
   },
   {
