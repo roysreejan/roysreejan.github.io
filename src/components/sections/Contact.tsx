@@ -51,7 +51,7 @@ export function Contact() {
                 <a
                   href={l.href}
                   {...newTabProps(l.href)}
-                  className="group flex min-h-16 flex-1 items-center gap-4 py-4 transition-colors"
+                  className="group flex min-h-16 flex-1 items-center gap-4 py-4 pr-3 transition-colors md:pr-2"
                 >
                   <span className="grid size-10 shrink-0 place-items-center rounded-xl border border-line text-soft transition-colors group-hover:border-accent group-hover:text-accent-soft">
                     <Icon name={l.icon} size={18} />
