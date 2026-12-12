@@ -42,8 +42,10 @@ How theming works
 | `faint` | `#6E6E85` | `#8A9BAD` | Decorative text only (marquee, placeholders) |
 | `accent-soft` | `#00FF41` | `#0062B8` | Accent-coloured TEXT: eyebrows, active tab, links on hover, focus ring |
 | `accent-pale` | `#8DFFAD` | `#004F94` | Text on accent-tinted pills |
-| `cyan-text` | `#67E8F9` | `#0E7490` | React chip text |
-| `sky-text` | `#38BDF8` | `#0369A1` | Tailwind chip text |
+| `cyan-text` | `#67E8F9` | `#0E7490` | React chip text (cyan in light) |
+| `sky-text` | `#38BDF8` | `#0279BB` | Tailwind chip text (sky in light, lighter than the accent blue) |
+| `ts-text` | `#8DFFAD` | `#6D28D9` | `type Engineer = TS` chip text (violet in light) |
+| `next-text` | `#00FF41` | `#047857` | next.js chip text (emerald in light) |
 | `online` / `danger` | `#00FF41` / `#F87171` | `#0066CC` / `#DC2626` | Status dot / errors |
 | `glow` | green 14% | blue 12% |
 | `accent` | `#00FF41` | `#0062B8` | Primary buttons, highlight tile, terminal cursor, ✦, active underline |

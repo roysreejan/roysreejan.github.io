@@ -28,8 +28,8 @@ function TypedLine({ text, startIndex, extraDelay = 0 }: { text: string; startIn
 
 const chips = [
   { text: "⟨React /⟩", className: "left-0 top-[16%] text-cyan-text", delay: "0s" },
-  { text: "next.js", className: "right-0 top-[30%] text-accent-soft", delay: "1.2s" },
-  { text: "type Engineer = TS", className: "left-[6%] bottom-[16%] text-accent-pale", delay: "2.4s" },
+  { text: "next.js", className: "right-0 top-[30%] text-next-text", delay: "1.2s" },
+  { text: "type Engineer = TS", className: "left-[6%] bottom-[16%] text-ts-text", delay: "2.4s" },
   { text: "tailwind ✦", className: "right-[4%] bottom-[6%] text-sky-text", delay: "3.4s" },
 ];
 

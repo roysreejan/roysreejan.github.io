@@ -18,6 +18,8 @@ export const TOP_GAP = 16;
 export const FLIP_VH = 70;
 /** Share of the pinned scroll spent with the last page resting before the section moves on. */
 export const HOLD = 0.15;
+/** Share of each flip spent resting (nothing moving) right after the previous page lands. */
+export const FLIP_REST = 0.2;
 /** Below this, shrinking the calendar to fit would make the text too small: show the list. */
 export const MIN_SCALE = 0.8;
 /** Wide + tall screens pin the whole section (copy on the left, calendar on the right). */
@@ -58,8 +60,14 @@ export function usePageMotion(progress: MotionValue<number> | null, index: numbe
   const last = index === total - 1;
   const seg = total > 1 ? (1 - HOLD) / (total - 1) : 1;
   const depth = total - 1 - index;
-  // Rises during flip `index` (page 1 starts in place).
-  const y = useTransform(p, span((index - 1) * seg, index * seg), index === 0 ? ["0%", "0%"] : ["105%", "0%"]);
+  // Rises during flip `index` (page 1 starts in place). Each flip opens with a short rest, so a
+  // page that has just landed sits alone for a moment; the next one waits far enough below the
+  // frame that its binding rings (which stick up above the page) stay hidden until it rises.
+  const y = useTransform(
+    p,
+    span((index - 1 + FLIP_REST) * seg, index * seg),
+    index === 0 ? ["0%", "0%"] : ["112%", "0%"],
+  );
   // Sinks and dims while later pages arrive (the last page never does).
   const scale = useTransform(p, span(index * seg, 1 - HOLD), [1, last ? 1 : 1 - depth * 0.04]);
   const shade = useTransform(p, span(index * seg, 1 - HOLD), [0, last ? 0 : Math.min(0.6, depth * 0.35)]);

@@ -130,7 +130,13 @@ function PinnedStage({
   const frame = (
     <ol className="relative overflow-hidden" style={{ height: frameH }}>
       {experience.map((job, i) => (
-        <li key={job.company} className="absolute inset-x-0" style={{ top: RING_ROOM, zIndex: i }}>
+        // The <li> boxes overlap (stacked by z-index), so they must not catch the pointer —
+        // otherwise the top one blocks selecting text on the pages beneath. Only the page does.
+        <li
+          key={job.company}
+          className="pointer-events-none absolute inset-x-0 *:pointer-events-auto"
+          style={{ top: RING_ROOM, zIndex: i }}
+        >
           <CalendarPage job={job} index={i} total={n} progress={progress} pageH={pageH} />
         </li>
       ))}

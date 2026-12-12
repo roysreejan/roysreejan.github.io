@@ -26,7 +26,7 @@ export function ProjectGrid() {
               aria-selected={active}
               onClick={() => setFilter(f.id)}
               className={cn(
-                "-mb-px flex min-h-11 items-center gap-2 border-b-2 text-[15px] transition-colors",
+                "-mb-px flex min-h-11 cursor-pointer items-center gap-2 border-b-2 text-[15px] transition-colors",
                 active ? "border-accent text-accent-soft" : "border-transparent text-muted hover:text-heading",
               )}
             >
