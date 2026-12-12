@@ -4,11 +4,11 @@ import { newTabProps } from "@/lib/link";
 export function Footer() {
   const year = new Date().getFullYear();
   return (
-    <footer className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-6 border-t border-line px-5 pt-8 pb-28 md:px-10 xl:px-0">
+    <footer className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-6 border-t border-line px-7 pt-8 pb-28 md:px-10 xl:px-0">
       <a href="#top" className="font-mono text-lg font-light text-accent-soft">
         sreejan<span className="text-accent">.</span>dev
       </a>
-      <div className="flex gap-7 text-sm">
+      <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm whitespace-nowrap">
         {profile.socials
           .filter((s) => s.icon !== "mail")
           .map((s) => (

@@ -98,8 +98,8 @@ Headings end with a full stop (`Things I've built.`). The hero name ends with an
 ## 3. Layout & spacing
 
 - Page container: `max-w-6xl` (1152px) for sections, `max-w-7xl` for the hero; horizontal
-  padding `px-5` mobile, `md:px-10` (hero) or `md:px-0` (sections).
-- **No top header.** Navigation is the floating `TabBar` at the bottom centre; keep ~112px of
+  padding `px-7` mobile, `md:px-10` (hero) or `md:px-0` (sections).
+- **No top header.** Navigation is the floating `TabBar` at the bottom centre (a bottom-right menu button on phones); keep ~112px of
   bottom padding at the end of the page (footer `pb-28`) so it never covers content.
 - Section rhythm: `py-24 md:py-32`. Gap between heading block and content: `mt-10`–`mt-14`.
 - Grids: bento grid in About (`lg:grid-cols-4`), 2-column split for heading/intro and contact,
@@ -128,7 +128,7 @@ Headings end with a full stop (`Things I've built.`). The hero name ends with an
 | `ProjectVisual` | 16:10 top image of a project card (`next/image`, `object-top`). Every project needs one in `public/images/projects/`: a real screenshot of the live site (captured at 1440×900, saved 960×600 JPEG) or photo; confidential company work gets an SVG illustration (dark slate backdrop, white app window, one accent colour per product) and its alt text says “Illustration of…”. |
 | `CopyButton` | Copies a value (the email) to the clipboard with a short confirmation. |
 | `ThemeToggle` | Sun/moon button (lives in the tab bar) that switches dark/light. |
-| `layout/TabBar` | Floating bottom navigation: section tabs with scroll-spy highlight (`text-accent-soft` on `bg-fg/[0.08]`) + theme toggle. Labels/ids come from `navLinks`. |
+| `layout/TabBar` | Site navigation with scroll-spy highlight (`text-accent-soft` on `bg-fg/[0.08]`) + theme toggle. **md and up:** floating tab bar centred at the bottom. **Phones:** floating menu button bottom-right (`bg-glass`) that opens a vertical menu card (`bg-surface`) above it, with the theme toggle under a divider; closes on link tap, Escape or outside tap. Labels/ids come from `navLinks`. |
 | `Icon` | Inline stroke icons. Add new ones to its `paths` map. **No emoji, no icon fonts.** |
 
 Tags
@@ -159,7 +159,7 @@ Tags
   at the top (`content-start` on phones). Pages are tighter on phones (smaller year, text and tags)
   so they fit a 390×844 screen. Tunables at the top of the file: `FLIP_VH`, `HOLD`, `TAB_BAR_ROOM`,
   `WIDE_QUERY`. Keep every scroll range inside [0, 1] (use `span()`), or the browser throws.
-- **Section padding:** sections are `max-w-6xl px-5 md:px-10 xl:px-0`. Keep the side padding
+- **Section padding:** sections are `max-w-6xl px-7 md:px-10 xl:px-0`. Keep the side padding
   until `xl`; dropping it at `md` makes tablets run content into the screen edges.
 - **Education:** a bordered list, one two-line row per qualification — short name (BSc in CSE /
   HSC / SSC) with the mono period on the same line, the school below, and the result as an accent

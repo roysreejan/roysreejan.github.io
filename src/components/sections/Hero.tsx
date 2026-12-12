@@ -41,7 +41,7 @@ export function Hero() {
         className="pointer-events-none absolute -top-20 right-[-10%] size-190 rounded-full bg-[radial-gradient(circle,var(--glow),transparent_65%)]"
       />
 
-      <div className="relative mx-auto grid max-w-7xl items-center gap-6 px-5 md:px-10 lg:grid-cols-[1.1fr_1fr] lg:gap-10">
+      <div className="relative mx-auto grid max-w-7xl items-center gap-6 px-7 md:px-10 lg:grid-cols-[1.1fr_1fr] lg:gap-10">
         {/* 3D scene first on mobile, right column on desktop */}
         <div className="relative order-first h-75 sm:h-105 lg:order-last lg:h-140">
           <HeroSceneLazy />

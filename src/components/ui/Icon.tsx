@@ -16,7 +16,7 @@ const paths = {
   arrowUpRight: <path d="M7 17 17 7M8 7h9v9" />,
   arrowRight: <path d="M5 12h14M13 6l6 6-6 6" />,
   download: <path d="M12 3v12M6 11l6 6 6-6M5 21h14" />,
-  menu: <path d="M4 8h16M4 16h10" />,
+  menu: <path d="M4 6h16M4 12h16M4 18h16" />,
   close: <path d="M6 6l12 12M18 6 6 18" />,
   graduation: (
     <>

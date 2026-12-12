@@ -4,7 +4,7 @@ import { cn } from "@/lib/cn";
 /** Page section shell: centred max-width column with the standard side and vertical padding. */
 export function Section({ id, className, children }: { id: string; className?: string; children: ReactNode }) {
   return (
-    <section id={id} className={cn("mx-auto max-w-6xl px-5 py-24 md:px-10 md:py-32 xl:px-0", className)}>
+    <section id={id} className={cn("mx-auto max-w-6xl px-7 py-24 md:px-10 md:py-32 xl:px-0", className)}>
       {children}
     </section>
   );

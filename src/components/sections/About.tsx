@@ -49,11 +49,11 @@ export function About() {
         </Reveal>
 
         <div className="flex flex-col gap-4">
-          <div className="grid grid-cols-3 gap-3 sm:gap-4">
+          <div className="grid grid-cols-2 gap-3 min-[380px]:grid-cols-3 sm:gap-4">
             {stats.map((s) => {
               const hi = "highlight" in s && s.highlight;
               return (
-                <Reveal key={s.label}>
+                <Reveal key={s.label} className={cn(hi && "col-span-2 min-[380px]:col-span-1")}>
                   <TiltCard
                     max={6}
                     className={cn(

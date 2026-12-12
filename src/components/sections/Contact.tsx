@@ -19,10 +19,10 @@ export function Contact() {
     <Section id="contact">
       {/* Both columns stretch to the same height; on large screens the link rows share it evenly,
           so the list starts level with the eyebrow and ends level with the location line. */}
-      <div className="grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:items-stretch lg:gap-20">
+      <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1.1fr_1fr] lg:items-stretch lg:gap-20">
         <Reveal className="flex flex-col gap-6">
           <Eyebrow>04 · contact</Eyebrow>
-          <h2 className="font-display text-6xl leading-none font-medium tracking-[-0.035em] text-heading md:text-[80px]">
+          <h2 className="font-display text-5xl leading-none font-medium tracking-[-0.035em] text-heading min-[380px]:text-6xl md:text-[80px]">
             Let&apos;s build
             <br />
             something <span className="text-accent-soft">good.</span>
@@ -33,7 +33,7 @@ export function Contact() {
           <div className="mt-2 flex flex-wrap items-center gap-4">
             <a
               href={`mailto:${profile.email}`}
-              className="font-display text-2xl break-all text-heading underline decoration-accent decoration-2 underline-offset-[6px] hover:text-accent-soft md:text-[28px]"
+              className="font-display text-xl wrap-anywhere text-heading underline decoration-accent decoration-2 underline-offset-[6px] hover:text-accent-soft min-[380px]:text-2xl md:text-[28px]"
             >
               {profile.email}
             </a>
@@ -51,13 +51,16 @@ export function Contact() {
                 <a
                   href={l.href}
                   {...newTabProps(l.href)}
-                  className="group flex min-h-16 flex-1 items-center gap-4 py-4 pr-3 transition-colors md:pr-2"
+                  className="group flex min-h-16 min-w-0 flex-1 items-center gap-4 py-4 pr-2 transition-colors"
                 >
                   <span className="grid size-10 shrink-0 place-items-center rounded-xl border border-line text-soft transition-colors group-hover:border-accent group-hover:text-accent-soft">
                     <Icon name={l.icon} size={18} />
                   </span>
-                  <span className="w-20 shrink-0 font-mono text-xs tracking-[0.12em] text-subtle uppercase">{l.label}</span>
-                  <span className="min-w-0 flex-1 truncate text-[15px] text-heading">{l.value}</span>
+                  {/* Label sits above the value on phones so the value gets the full row width. */}
+                  <span className="flex min-w-0 flex-1 flex-col gap-1 sm:flex-row sm:items-center sm:gap-4">
+                    <span className="shrink-0 font-mono text-[11px] tracking-[0.12em] text-subtle uppercase sm:w-20 sm:text-xs">{l.label}</span>
+                    <span className="min-w-0 flex-1 truncate text-[15px] text-heading">{l.value}</span>
+                  </span>
                   <Icon name="arrowUpRight" size={18} className="shrink-0 text-subtle transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent-soft" />
                 </a>
               </li>
