@@ -1,17 +1,18 @@
 import type { ReactNode } from "react";
 import { Eyebrow } from "./Eyebrow";
+import { HeadingLines } from "./HeadingLines";
 import { Reveal } from "./Reveal";
 
-/** Numbered mono eyebrow + large display heading, used at the top of every section. */
-export function SectionHeading({ index, eyebrow, children }: { index: string; eyebrow: string; children: ReactNode }) {
+/** Numbered mono eyebrow + large display heading (one entry per line), used at the top of every section. */
+export function SectionHeading({ index, eyebrow, lines }: { index: string; eyebrow: string; lines: ReactNode[] }) {
   return (
-    <Reveal className="flex flex-col gap-4">
-      <Eyebrow>
-        {index} · {eyebrow}
-      </Eyebrow>
-      <h2 className="font-display text-5xl leading-[1.05] font-medium tracking-[-0.035em] text-heading md:text-6xl">
-        {children}
-      </h2>
-    </Reveal>
+    <div className="flex flex-col gap-4">
+      <Reveal variant="left" className="self-start">
+        <Eyebrow>
+          {index} · {eyebrow}
+        </Eyebrow>
+      </Reveal>
+      <HeadingLines lines={lines} className="text-5xl leading-[1.05] md:text-6xl" />
+    </div>
   );
 }

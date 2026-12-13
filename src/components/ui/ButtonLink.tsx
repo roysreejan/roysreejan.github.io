@@ -21,7 +21,7 @@ export function ButtonLink({ variant = "primary", icon, className, children, hre
       href={href}
       {...(rest.download ? {} : newTabProps(href))}
       className={cn(
-        "inline-flex min-h-11 items-center justify-center gap-2.5 rounded-full px-6 py-3.5 text-[15px] font-medium transition-colors duration-200",
+        "inline-flex min-h-11 items-center justify-center gap-2.5 rounded-full px-4 py-3.5 sm:px-6 text-[15px] font-medium transition-colors duration-200",
         variants[variant],
         className,
       )}

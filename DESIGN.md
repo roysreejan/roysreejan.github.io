@@ -101,7 +101,7 @@ Headings end with a full stop (`Things I've built.`). The hero name ends with an
   padding `px-7` mobile, `md:px-10` (hero) or `md:px-0` (sections).
 - **No top header.** Navigation is the floating `TabBar` at the bottom centre (a bottom-right menu button on phones); keep ~112px of
   bottom padding at the end of the page (footer `pb-28`) so it never covers content.
-- Section rhythm: `py-24 md:py-32`. Gap between heading block and content: `mt-10`–`mt-14`.
+- Section rhythm: `py-24 md:py-32` on every `Section` (gap between sections 192px phones, 256px md+). Don't override a section's vertical padding, so the gaps stay equal.
 - Grids: bento grid in About (`lg:grid-cols-4`), 2-column split for heading/intro and contact,
   `[0.8fr_1.6fr]` for experience (sticky left column on `lg`).
 - Gaps inside cards: `gap-3.5`–`gap-6`; between cards: `gap-4` (grids) / `gap-5` (timeline).
@@ -122,8 +122,10 @@ Headings end with a full stop (`Things I've built.`). The hero name ends with an
 | `ButtonLink` | Every CTA. Variants: `primary` (accent fill, main action), `light` (inverted heading colour), `ghost` (outline, secondary). Min height 44px. Max **one primary per view**. |
 | `Section` | Section shell: centred `max-w-6xl` column with the standard padding. Use it for every section except Hero. |
 | `Eyebrow` | Small uppercase mono accent label; used by `SectionHeading` and on its own (Contact, Education). |
-| `SectionHeading` | Eyebrow + h2 at the top of each section. |
-| `Reveal` | Wrap blocks that should fade/lift in on scroll. |
+| `SectionHeading` | Eyebrow (from the left) + h2 whose lines (`lines={[...]}`) rise one by one from behind a mask. |
+| `HeadingLines` | The masked line-by-line h2 used by `SectionHeading` and the Contact heading. |
+| `Reveal` | Wraps a block so it animates in once. Props: `variant` (`up`, `down`, `left`, `right`, `scale`, `pop`, `tilt`, `fade`, `line`), `index` (stagger step 0–8), `on` (`scroll` default, `load` for the hero), `as` (`li`, `span`… so lists/grids keep their structure). |
+| `RevealObserver` | Mounted once in the root layout; adds `data-rs="in"` the first time a `.reveal` enters the viewport. |
 | `TiltCard` | Pointer-following 3D tilt + spotlight for cards. `max` = tilt degrees (8 default, 4 for long cards). |
 | `ProjectVisual` | 16:10 top image of a project card (`next/image`, `object-top`). Every project needs one in `public/images/projects/`: a real screenshot of the live site (captured at 1440×900, saved 960×600 JPEG) or photo; confidential company work gets an SVG illustration (dark slate backdrop, white app window, one accent colour per product) and its alt text says “Illustration of…”. |
 | `CopyButton` | Copies a value (the email) to the clipboard with a short confirmation. |
@@ -190,8 +192,13 @@ Tags
 - Keep geometry light (no textures, no external HDR/environment downloads).
 
 **Motion**
-- Entrances: `Reveal` = CSS scroll-driven animation (opacity + 28px lift). Content must be visible
-  without JS and in browsers without scroll timelines — never hide content behind JS animation.
+- Entrances: every block plays **once** (first time it is seen, never undone on scroll up), 1.1s,
+  `cubic-bezier(.22,1,.36,1)`, 140ms stagger per `index`. Opacity + transform only. Give neighbouring
+  components different variants (e.g. Work cards: left / up / right by column; stats: scale / down / pop).
+- Hero uses `on="load"` (pure CSS). Elsewhere the head script `lib/reveal-script.ts` sets
+  `html[data-reveal=on]` only when JS works and motion is allowed; only then are blocks hidden until seen,
+  with a 4s CSS failsafe that shows everything. Animate the existing element (`as="li"`) instead of adding
+  a wrapper, so grids keep equal-height cards.
 - Hover: colour/border transitions 200–300ms; tilt springs (stiffness 200, damping 20).
 - Ambient: marquee 40s linear, chips float 5s ease-in-out, keys type every 650ms.
 - **Respect `prefers-reduced-motion`:** CSS animations are disabled globally; JS motion checks

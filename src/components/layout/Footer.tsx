@@ -1,10 +1,12 @@
+import { Reveal } from "@/components/ui/Reveal";
 import { profile } from "@/content/profile";
 import { newTabProps } from "@/lib/link";
 
 export function Footer() {
   const year = new Date().getFullYear();
   return (
-    <footer className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-6 border-t border-line px-7 pt-8 pb-28 md:px-10 xl:px-0">
+    <footer className="mx-auto max-w-6xl border-t border-line px-7 pt-8 pb-28 md:px-10 xl:px-0">
+      <Reveal variant="up" className="flex flex-wrap items-center justify-between gap-6">
       <a href="#top" className="font-mono text-lg font-light text-accent-soft">
         sreejan<span className="text-accent">.</span>dev
       </a>
@@ -26,6 +28,7 @@ export function Footer() {
       <span className="font-mono text-[13px] text-subtle">
         © {year} {profile.name}
       </span>
+      </Reveal>
     </footer>
   );
 }

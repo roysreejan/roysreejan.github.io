@@ -13,12 +13,8 @@ export function About() {
   return (
     <Section id="about">
       <div className="grid items-end gap-8 lg:grid-cols-[1fr_1.3fr] lg:gap-16">
-        <SectionHeading index="01" eyebrow="about">
-          Front-end heart,
-          <br />
-          full-stack head.
-        </SectionHeading>
-        <Reveal>
+        <SectionHeading index="01" eyebrow="about" lines={["Front-end heart,", "full-stack head."]} />
+        <Reveal variant="right" index={2}>
           <p className="text-lg leading-relaxed text-muted">
             {profile.summary} CSE graduate from <span className="text-heading">AIUB</span>.
           </p>
@@ -27,7 +23,7 @@ export function About() {
 
       {/* Two columns that always end on the same line: the photo stretches to match the right side. */}
       <div className="mt-14 grid gap-4 md:grid-cols-[minmax(0,260px)_1fr] lg:grid-cols-[minmax(0,340px)_1fr]">
-        <Reveal className="h-full">
+        <Reveal variant="tilt" className="h-full">
           <TiltCard max={4} className={cn(card, "flex h-full flex-col gap-4 p-4")}>
             <div className="relative aspect-4/5 overflow-hidden rounded-2xl bg-surface-2 md:aspect-auto md:min-h-75 md:flex-1 lg:min-h-90">
               <Image
@@ -50,10 +46,10 @@ export function About() {
 
         <div className="flex flex-col gap-4">
           <div className="grid grid-cols-2 gap-3 min-[380px]:grid-cols-3 sm:gap-4">
-            {stats.map((s) => {
+            {stats.map((s, i) => {
               const hi = "highlight" in s && s.highlight;
               return (
-                <Reveal key={s.label} className={cn(hi && "col-span-2 min-[380px]:col-span-1")}>
+                <Reveal key={s.label} variant={hi ? "pop" : i % 2 ? "down" : "scale"} index={i + 1} className={cn(hi && "col-span-2 min-[380px]:col-span-1")}>
                   <TiltCard
                     max={6}
                     className={cn(
@@ -83,7 +79,7 @@ export function About() {
             })}
           </div>
 
-          <Reveal className="flex-1">
+          <Reveal variant="up" index={2} className="flex-1">
             <div className={cn(card, "flex h-full flex-col px-6 py-5 sm:px-7")}>
               <div className="flex items-baseline justify-between gap-4 pb-3">
                 <h3 className="font-display text-2xl font-medium tracking-tight text-heading">Tech stack</h3>
@@ -92,9 +88,11 @@ export function About() {
                 </span>
               </div>
               <dl className="flex flex-1 flex-col justify-between">
-                {skillGroups.map((g) => (
-                  <div
+                {skillGroups.map((g, i) => (
+                  <Reveal
                     key={g.label}
+                    variant={i % 2 ? "right" : "left"}
+                    index={i + 2}
                     className="grid gap-2 border-t border-line py-3 sm:grid-cols-[132px_1fr] sm:items-center sm:gap-4"
                   >
                     <dt className="font-mono text-xs tracking-[0.08em] text-accent-soft uppercase">{g.label}</dt>
@@ -110,7 +108,7 @@ export function About() {
                         </span>
                       ))}
                     </dd>
-                  </div>
+                  </Reveal>
                 ))}
               </dl>
             </div>

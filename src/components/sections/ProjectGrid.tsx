@@ -3,9 +3,13 @@
 import { useState } from "react";
 import { Icon } from "@/components/ui/Icon";
 import { ProjectVisual } from "@/components/ui/ProjectVisual";
+import { Reveal, type RevealVariant } from "@/components/ui/Reveal";
 import { TiltCard } from "@/components/ui/TiltCard";
 import { projectFilters, projects, type ProjectCategory } from "@/content/projects";
 import { cn } from "@/lib/cn";
+
+/** Cards come in from a different side per column: left, below, right. */
+const CARD_VARIANTS: RevealVariant[] = ["left", "up", "right"];
 
 /** Filter tabs + card grid for the Work section. */
 export function ProjectGrid() {
@@ -14,7 +18,8 @@ export function ProjectGrid() {
 
   return (
     <>
-      <div role="tablist" aria-label="Filter projects" className="mt-8 flex flex-wrap gap-x-7 gap-y-2 border-b border-line">
+      <Reveal variant="down" className="mt-8">
+      <div role="tablist" aria-label="Filter projects" className="flex flex-wrap gap-x-7 gap-y-2 border-b border-line">
         {projectFilters.map((f) => {
           const active = f.id === filter;
           const count = f.id === "all" ? projects.length : projects.filter((p) => p.category === f.id).length;
@@ -36,10 +41,12 @@ export function ProjectGrid() {
           );
         })}
       </div>
+      </Reveal>
 
       <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {shown.map((p) => (
-          <li key={p.title}>
+        {shown.map((p, i) => (
+          // The li itself animates (no extra wrapper), so the grid keeps stretching cards to equal height.
+          <Reveal as="li" key={p.title} variant={CARD_VARIANTS[i % 3]} index={Math.floor(i / 3)}>
             <TiltCard max={4} className="flex flex-col overflow-hidden rounded-2xl border border-line bg-surface transition-colors hover:border-line-strong">
               <div className="border-b border-line">
                 <ProjectVisual visual={p.visual} />
@@ -70,7 +77,7 @@ export function ProjectGrid() {
                 )}
               </div>
             </TiltCard>
-          </li>
+          </Reveal>
         ))}
       </ul>
     </>

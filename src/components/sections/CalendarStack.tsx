@@ -1,7 +1,7 @@
 "use client";
 
 import { useReducedMotion, useScroll, useTransform } from "motion/react";
-import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { experience } from "@/content/experience";
 import { CalendarPage } from "./CalendarPage";
 import {
@@ -67,7 +67,7 @@ export function CalendarStack({ intro, aside }: { intro: ReactNode; aside: React
       {intro}
       <ol ref={listRef} className="mx-auto mt-16 flex max-w-4xl flex-col gap-10">
         {experience.map((job, i) => (
-          <li key={job.company}>
+          <li key={job.company} data-v="up" className="reveal">
             <CalendarPage job={job} index={i} total={n} progress={null} />
           </li>
         ))}
@@ -128,7 +128,7 @@ function PinnedStage({
   });
 
   const frame = (
-    <ol className="relative overflow-hidden" style={{ height: frameH }}>
+    <ol data-v="up" className="reveal relative overflow-hidden" style={{ height: frameH, "--i": 1 } as CSSProperties}>
       {experience.map((job, i) => (
         // The <li> boxes overlap (stacked by z-index), so they must not catch the pointer —
         // otherwise the top one blocks selecting text on the pages beneath. Only the page does.

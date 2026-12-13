@@ -1,5 +1,6 @@
 import { CopyButton } from "@/components/ui/CopyButton";
 import { Eyebrow } from "@/components/ui/Eyebrow";
+import { HeadingLines } from "@/components/ui/HeadingLines";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
@@ -20,17 +21,25 @@ export function Contact() {
       {/* Both columns stretch to the same height; on large screens the link rows share it evenly,
           so the list starts level with the eyebrow and ends level with the location line. */}
       <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1.1fr_1fr] lg:items-stretch lg:gap-20">
-        <Reveal className="flex flex-col gap-6">
-          <Eyebrow>04 · contact</Eyebrow>
-          <h2 className="font-display text-5xl leading-none font-medium tracking-[-0.035em] text-heading min-[380px]:text-6xl md:text-[80px]">
-            Let&apos;s build
-            <br />
-            something <span className="text-accent-soft">good.</span>
-          </h2>
-          <p className="max-w-md text-lg leading-relaxed text-muted">
-            Have a role, a project or just a question? Email is the best way to reach me.
-          </p>
-          <div className="mt-2 flex flex-wrap items-center gap-4">
+        <div className="flex flex-col gap-6">
+          <Reveal variant="left" className="self-start">
+            <Eyebrow>04 · contact</Eyebrow>
+          </Reveal>
+          <HeadingLines
+            lines={[
+              "Let\u2019s build",
+              <>
+                something <span className="text-accent-soft">good.</span>
+              </>,
+            ]}
+            className="text-5xl leading-none min-[380px]:text-6xl md:text-[80px]"
+          />
+          <Reveal variant="up" index={3}>
+            <p className="max-w-md text-lg leading-relaxed text-muted">
+              Have a role, a project or just a question? Email is the best way to reach me.
+            </p>
+          </Reveal>
+          <Reveal variant="scale" index={4} className="mt-2 flex flex-wrap items-center gap-4">
             <a
               href={`mailto:${profile.email}`}
               className="font-display text-xl wrap-anywhere text-heading underline decoration-accent decoration-2 underline-offset-[6px] hover:text-accent-soft min-[380px]:text-2xl md:text-[28px]"
@@ -38,16 +47,18 @@ export function Contact() {
               {profile.email}
             </a>
             <CopyButton value={profile.email} label="Copy email address" />
-          </div>
-          <p className="flex items-center gap-2 text-[15px] text-subtle">
-            <Icon name="mapPin" size={16} /> {profile.location}
-          </p>
-        </Reveal>
+          </Reveal>
+          <Reveal variant="down" index={5}>
+            <p className="flex items-center gap-2 text-[15px] text-subtle">
+              <Icon name="mapPin" size={16} /> {profile.location}
+            </p>
+          </Reveal>
+        </div>
 
-        <Reveal className="lg:h-full">
+        <div className="lg:h-full">
           <ul className="flex flex-col border-t border-line lg:h-full">
-            {links.map((l) => (
-              <li key={l.label} className="flex border-b border-line lg:flex-1">
+            {links.map((l, i) => (
+              <Reveal as="li" key={l.label} variant={i % 2 ? "up" : "right"} index={i} className="flex border-b border-line lg:flex-1">
                 <a
                   href={l.href}
                   {...newTabProps(l.href)}
@@ -63,10 +74,10 @@ export function Contact() {
                   </span>
                   <Icon name="arrowUpRight" size={18} className="shrink-0 text-subtle transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent-soft" />
                 </a>
-              </li>
+              </Reveal>
             ))}
           </ul>
-        </Reveal>
+        </div>
       </div>
     </Section>
   );

@@ -190,18 +190,49 @@
   .type-char { animation: none; }
 }
 
-/* Scroll-driven reveal (progressive enhancement, see components/ui/Reveal.tsx). */
-@keyframes reveal {
-  from { opacity: 0; transform: translateY(28px); }
+/* Entrance motion (see components/ui/Reveal.tsx). Each block plays once; --i is its stagger step.
+   Variants only set the start state (--from, --o). */
+.reveal,
+.reveal-load {
+  --o: 0;
+  --from: translateY(40px);
+  --dur: 1.1s;
+  --step: 140ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+[data-v="up"] { --from: translateY(40px); }
+[data-v="down"] { --from: translateY(-32px); }
+[data-v="left"] { --from: translateX(-56px); }
+[data-v="right"] { --from: translateX(56px); }
+[data-v="scale"] { --from: scale(0.86); }
+[data-v="pop"] { --from: scale(0.7) rotate(-6deg); }
+[data-v="tilt"] { --from: translateX(-64px) rotate(-4deg); }
+[data-v="fade"] { --from: none; }
+[data-v="line"] { --from: translateY(110%); --o: 1; }
+
+@keyframes reveal-in {
+  from { opacity: var(--o); transform: var(--from); }
   to { opacity: 1; transform: none; }
 }
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .reveal {
-      animation: reveal linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 60%;
-    }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Page load (hero): pure CSS, no JS needed. */
+  .reveal-load {
+    animation: reveal-in var(--dur) var(--ease-out) calc(var(--i, 0) * var(--step) + 200ms) both;
+  }
+
+  /* Scroll: hidden only once the head script has switched reveal on; the observer then adds data-rs="in".
+     If the observer never starts, the head script's timer removes data-reveal and everything shows. */
+  html[data-reveal="on"] .reveal {
+    opacity: var(--o);
+    transform: var(--from);
+  }
+  html[data-reveal="on"] .reveal[data-rs="in"] {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity var(--dur) var(--ease-out) calc(var(--i, 0) * var(--step)),
+      transform var(--dur) var(--ease-out) calc(var(--i, 0) * var(--step));
   }
 }
 

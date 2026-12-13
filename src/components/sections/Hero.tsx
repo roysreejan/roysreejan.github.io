@@ -43,7 +43,7 @@ export function Hero() {
 
       <div className="relative mx-auto grid max-w-7xl items-center gap-6 px-7 md:px-10 lg:grid-cols-[1.1fr_1fr] lg:gap-10">
         {/* 3D scene first on mobile, right column on desktop */}
-        <div className="relative order-first h-75 sm:h-105 lg:order-last lg:h-140">
+        <Reveal on="load" variant="scale" className="relative order-first h-75 sm:h-105 lg:order-last lg:h-140">
           <HeroSceneLazy />
           {chips.map((c) => (
             <span
@@ -55,14 +55,16 @@ export function Hero() {
               {c.text}
             </span>
           ))}
-        </div>
+        </Reveal>
 
-        <Reveal className="flex flex-col gap-7">
-          <div className="inline-flex items-center gap-2.5 self-start rounded-full border border-line px-3.5 py-2 font-mono text-xs tracking-[0.09em] text-soft uppercase">
-            <span className="size-2 rounded-full bg-online shadow-[0_0_12px_var(--online)]" />
-            {profile.role}
-            <span className="hidden sm:inline">· {profile.location}</span>
-          </div>
+        <div className="flex flex-col gap-7">
+          <Reveal on="load" variant="left" index={0} className="self-start">
+            <div className="inline-flex items-center gap-2.5 rounded-full border border-line px-3.5 py-2 font-mono text-xs tracking-[0.09em] text-soft uppercase">
+              <span className="size-2 rounded-full bg-online shadow-[0_0_12px_var(--online)]" />
+              {profile.role}
+              <span className="hidden sm:inline">· {profile.location}</span>
+            </div>
+          </Reveal>
           <h1 className="font-mono text-[52px] leading-[1.05] font-light tracking-[-0.035em] text-accent-soft sm:text-[72px] xl:text-[88px]">
             <span className="sr-only">{`${profile.firstName} ${profile.lastName}`}</span>
             <span aria-hidden="true">
@@ -75,22 +77,30 @@ export function Hero() {
               className="ml-2 inline-block h-[0.9em] w-[0.5em] animate-blink bg-accent align-[-0.08em] shadow-[0_0_12px_var(--glow)]"
             />
           </h1>
-          <p className="max-w-140 text-lg leading-normal tracking-[-0.02em] text-muted md:text-[22px]">
-            I build fast, accessible and good-looking web apps with <span className="text-heading">React</span>,{" "}
-            <span className="text-heading">Next.js</span> and <span className="text-heading">TypeScript</span> — from Figma
-            file to production.
-          </p>
-          <div className="flex flex-wrap gap-3.5">
+          <Reveal on="load" variant="right" index={4}>
+            <p className="max-w-140 text-lg leading-normal tracking-[-0.02em] text-muted md:text-[22px]">
+              I build fast, accessible and good-looking web apps with <span className="text-heading">React</span>,{" "}
+              <span className="text-heading">Next.js</span> and <span className="text-heading">TypeScript</span> — from Figma
+              file to production.
+            </p>
+          </Reveal>
+          {/* Two equal buttons side by side on phones; stacked only on very narrow screens (< 360px). */}
+          <Reveal
+            on="load"
+            variant="up"
+            index={5}
+            className="grid grid-cols-1 gap-3 min-[360px]:grid-cols-2 sm:flex sm:flex-wrap sm:gap-3.5"
+          >
             <ButtonLink href="#work" icon="arrowUpRight">
               View my work
             </ButtonLink>
             <ButtonLink href={profile.resume} variant="ghost" icon="download" download>
               Download CV
             </ButtonLink>
-          </div>
+          </Reveal>
           <ul className="flex flex-wrap gap-x-6 gap-y-2 pt-1 text-[15px]">
-            {profile.socials.map((s) => (
-              <li key={s.label}>
+            {profile.socials.map((s, i) => (
+              <Reveal as="li" on="load" variant="down" index={6 + i} key={s.label}>
                 <a
                   href={s.href}
                   {...(s.href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}
@@ -99,14 +109,14 @@ export function Hero() {
                   <Icon name={s.icon} size={18} />
                   {s.label}
                 </a>
-              </li>
+              </Reveal>
             ))}
           </ul>
-        </Reveal>
+        </div>
       </div>
 
       {/* Infinite tech marquee */}
-      <div className="relative mt-16 overflow-hidden border-y border-line py-5 mask-[linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)]">
+      <Reveal variant="fade" className="relative mt-16 overflow-hidden border-y border-line py-5 mask-[linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)]">
         <div className="flex w-max animate-marquee gap-12 font-display text-xl text-faint">
           {[...marquee, ...marquee].map((t, i) => (
             <span key={i} className="flex items-center gap-12" aria-hidden={i >= marquee.length}>
@@ -115,7 +125,7 @@ export function Hero() {
             </span>
           ))}
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }

@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import { RevealObserver } from "@/components/ui/RevealObserver";
 import { profile } from "@/content/profile";
+import { revealInitScript } from "@/lib/reveal-script";
 import { themeInitScript } from "@/lib/theme-script";
 import "./globals.css";
 
@@ -40,10 +42,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" suppressHydrationWarning className={`${spaceGrotesk.variable} ${jetbrainsMono.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <script dangerouslySetInnerHTML={{ __html: revealInitScript }} />
       </head>
       {/* Browser extensions (Grammarly, ColorZilla…) add attributes to <body> before React loads.
           This only ignores <body>'s own attributes; mismatches inside the page are still reported. */}
-      <body suppressHydrationWarning>{children}</body>
+      <body suppressHydrationWarning>
+        {children}
+        <RevealObserver />
+      </body>
     </html>
   );
 }

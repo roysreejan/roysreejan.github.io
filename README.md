@@ -78,9 +78,11 @@ roysreejan.github.io/
 │   │       ├── ButtonLink.tsx       # Link styled as a button
 │   │       ├── CopyButton.tsx       # Copy to clipboard
 │   │       ├── Eyebrow.tsx          # Small uppercase accent label
+│   │       ├── HeadingLines.tsx     # Heading whose lines rise in one by one
 │   │       ├── Icon.tsx             # SVG icon set
 │   │       ├── ProjectVisual.tsx    # Project preview art
-│   │       ├── Reveal.tsx           # CSS-driven scroll reveal
+│   │       ├── Reveal.tsx           # Once-only entrance (up/down/left/right/scale/pop/tilt/fade)
+│   │       ├── RevealObserver.tsx   # Plays Reveal when a block is first scrolled into view
 │   │       ├── Section.tsx          # Section wrapper (width and padding)
 │   │       ├── SectionHeading.tsx   # Section title block
 │   │       ├── ThemeToggle.tsx      # Dark / light switch
@@ -95,6 +97,7 @@ roysreejan.github.io/
 │   └── lib/                         # Small helpers
 │       ├── cn.ts                    # Conditional class names
 │       ├── link.ts                  # New-tab props for external links
+│       ├── reveal-script.ts         # Reveal init script (server-safe)
 │       ├── theme.ts                 # useTheme / setTheme (client)
 │       └── theme-script.ts          # Theme init script (server-safe)
 │
