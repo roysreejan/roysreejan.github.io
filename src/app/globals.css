@@ -186,8 +186,36 @@
   animation-name: type-char;
   animation-timing-function: linear;
 }
+/* Cursor hand-off: the cursor sits after "Sreejan" while it types, then jumps behind "Roy".
+   Same "animation lasts exactly until its turn" trick as .type-char (no fill-mode). */
+@keyframes cursor-first {
+  from, to { width: 0.5em; margin-left: 0.5rem; opacity: 1; }
+}
+.type-cursor-first {
+  display: inline-block;
+  width: 0;
+  height: 0.9em;
+  margin: 0;
+  opacity: 0;
+  vertical-align: -0.08em;
+  background: var(--accent);
+  box-shadow: 0 0 12px var(--glow);
+  animation: cursor-first linear;
+}
+@keyframes cursor-last {
+  from, to { width: 0; margin-left: 0; opacity: 0; }
+}
+.type-cursor-last {
+  display: inline-block;
+  overflow: hidden;
+  margin-left: 0.5rem;
+  vertical-align: -0.08em;
+  animation: cursor-last linear;
+}
 @media (prefers-reduced-motion: reduce) {
-  .type-char { animation: none; }
+  .type-char,
+  .type-cursor-first,
+  .type-cursor-last { animation: none; }
 }
 
 /* Entrance motion (see components/ui/Reveal.tsx). Each block plays once; --i is its stagger step.

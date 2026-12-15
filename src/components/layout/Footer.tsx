@@ -8,7 +8,7 @@ export function Footer() {
     <footer className="mx-auto max-w-6xl border-t border-line px-7 pt-8 pb-28 md:px-10 xl:px-0">
       <Reveal variant="up" className="flex flex-wrap items-center justify-between gap-6">
       <a href="#top" className="font-mono text-lg font-light text-accent-soft">
-        sreejan<span className="text-accent">.</span>dev
+        {profile.name}
       </a>
       <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm whitespace-nowrap">
         {profile.socials

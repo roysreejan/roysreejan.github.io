@@ -9,6 +9,8 @@ import { marquee } from "@/content/skills";
 const TYPE_START_MS = 350;
 const TYPE_STEP_MS = 80;
 const LINE_PAUSE_MS = 240;
+/** When the first letter of the last name appears: the cursor jumps from line 1 to line 2 then. */
+const HANDOFF_MS = TYPE_START_MS + LINE_PAUSE_MS + profile.firstName.length * TYPE_STEP_MS;
 
 /**
  * Splits a line into letters that appear one by one (pure CSS, see `.type-char` in globals.css),
@@ -69,13 +71,13 @@ export function Hero() {
             <span className="sr-only">{`${profile.firstName} ${profile.lastName}`}</span>
             <span aria-hidden="true">
               <TypedLine text={profile.firstName} startIndex={0} />
+              <span className="type-cursor-first" style={{ animationDuration: `${HANDOFF_MS}ms` }} />
               <br />
               <TypedLine text={profile.lastName} startIndex={profile.firstName.length} extraDelay={LINE_PAUSE_MS} />
             </span>
-            <span
-              aria-hidden="true"
-              className="ml-2 inline-block h-[0.9em] w-[0.5em] animate-blink bg-accent align-[-0.08em] shadow-[0_0_12px_var(--glow)]"
-            />
+            <span aria-hidden="true" className="type-cursor-last" style={{ animationDuration: `${HANDOFF_MS}ms` }}>
+              <span className="block h-[0.9em] w-[0.5em] animate-blink bg-accent shadow-[0_0_12px_var(--glow)]" />
+            </span>
           </h1>
           <Reveal on="load" variant="right" index={4}>
             <p className="max-w-140 text-lg leading-normal tracking-[-0.02em] text-muted md:text-[22px]">
