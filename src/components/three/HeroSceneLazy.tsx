@@ -19,9 +19,9 @@ function SceneFallback() {
   return (
     <div className="relative grid h-full w-full place-items-center" aria-hidden="true">
       <div className="absolute size-40 rounded-full bg-[radial-gradient(circle,var(--glow),transparent_70%)]" />
-      <div className="grid animate-pulse grid-cols-4 gap-2.5 [transform:perspective(700px)_rotateX(52deg)_rotateZ(-28deg)]">
+      <div className="grid animate-pulse grid-cols-4 gap-2.5 transform-[perspective(700px)_rotateX(52deg)_rotateZ(-28deg)]">
         {Array.from({ length: 7 }, (_, i) => (
-          <span key={i} className={`size-12 sm:size-16 ${KEY} ${i === 4 ? "!border-accent/60 !bg-accent/30" : ""}`} />
+          <span key={i} className={`size-12 sm:size-16 ${KEY} ${i === 4 ? "border-accent/60! bg-accent/30!" : ""}`} />
         ))}
         <span className={`col-span-4 h-12 sm:h-16 ${KEY}`} />
       </div>

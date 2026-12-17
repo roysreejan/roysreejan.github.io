@@ -80,6 +80,49 @@ export function TabBar() {
     unlockTimer.current = window.setTimeout(() => (lockRef.current = false), 300);
   };
 
+  // Touch / pen: press the bar and slide a finger across the tabs (like the iOS tab bar); the pill
+  // follows the finger and the tab under it is selected on release.
+  const barRef = useRef<HTMLDivElement>(null);
+  const [pressed, setPressed] = useState(false);
+
+  const tabAt = (x: number) => {
+    let best: string | null = null;
+    let bestDist = Infinity;
+    for (const l of navLinks) {
+      const r = linkRefs.current[l.id]?.getBoundingClientRect();
+      if (!r) continue;
+      const dist = x < r.left ? r.left - x : x > r.right ? x - r.right : 0;
+      if (dist < bestDist) {
+        bestDist = dist;
+        best = l.id;
+      }
+    }
+    return best;
+  };
+
+  const onBarDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === "mouse") return;
+    barRef.current?.setPointerCapture(e.pointerId);
+    setPressed(true);
+    setHovered(tabAt(e.clientX));
+  };
+  const onBarMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (pressed) setHovered(tabAt(e.clientX));
+  };
+  const onBarUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!pressed) return;
+    setPressed(false);
+    const id = tabAt(e.clientX);
+    if (!id) return setHovered(null);
+    select(id);
+    document.getElementById(id)?.scrollIntoView();
+    history.replaceState(null, "", `#${id}`);
+  };
+  const onBarCancel = () => {
+    setPressed(false);
+    setHovered(null);
+  };
+
   return (
     <>
       <a
@@ -91,8 +134,14 @@ export function TabBar() {
 
       <nav aria-label="Sections" className="fixed inset-x-0 bottom-4 z-50 flex justify-center px-3 md:bottom-6">
         <div
-          onPointerLeave={() => setHovered(null)}
-          className="relative flex max-w-full items-center gap-0.5 overflow-x-auto rounded-full glass p-1 motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-[cubic-bezier(0.32,0.72,0,1)] motion-safe:hover:scale-[1.04] md:gap-1 md:p-1.5"
+          ref={barRef}
+          data-pressed={pressed}
+          onPointerLeave={(e) => e.pointerType === "mouse" && setHovered(null)}
+          onPointerDown={onBarDown}
+          onPointerMove={onBarMove}
+          onPointerUp={onBarUp}
+          onPointerCancel={onBarCancel}
+          className="relative flex max-w-full touch-pan-y items-center gap-0.5 overflow-x-auto rounded-full glass p-1 select-none motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-[cubic-bezier(0.32,0.72,0,1)] motion-safe:hover:scale-[1.04] motion-safe:data-[pressed=true]:scale-[1.05] md:gap-1 md:p-1.5"
         >
           <span
             ref={pillRef}
@@ -111,8 +160,6 @@ export function TabBar() {
                 href={`#${l.id}`}
                 onClick={() => select(l.id)}
                 onPointerEnter={(e) => e.pointerType === "mouse" && setHovered(l.id)}
-                onPointerDown={(e) => e.pointerType !== "mouse" && setHovered(l.id)}
-                onPointerCancel={() => setHovered(null)}
                 onFocus={(e) => e.currentTarget.matches(":focus-visible") && setHovered(l.id)}
                 onBlur={() => setHovered(null)}
                 aria-current={isActive ? "location" : undefined}
