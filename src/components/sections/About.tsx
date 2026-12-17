@@ -30,6 +30,9 @@ export function About() {
                 src={profile.photo}
                 alt={`Portrait of ${profile.name}`}
                 fill
+                loading="eager"
+                placeholder="blur"
+                blurDataURL={profile.photoBlur}
                 sizes="(min-width: 1024px) 340px, (min-width: 768px) 260px, 100vw"
                 className="object-cover object-top"
               />

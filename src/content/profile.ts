@@ -11,7 +11,8 @@ export const profile = {
   phoneHref: "tel:+8801521526627",
   site: "https://sreejanroy.me",
   resume: "/resume/Sreejan_Roy_CV.pdf",
-  photo: "/images/sreejan.jpeg",
+  photo: "/images/sreejan.webp",
+  photoBlur: "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAVABADASIAAhEBAxEB/8QAGAAAAgMAAAAAAAAAAAAAAAAAAAMBAgT/xAAhEAACAgICAQUAAAAAAAAAAAABAgADBBEhMSIVQmHB8f/EABQBAQAAAAAAAAAAAAAAAAAAAAH/xAAXEQADAQAAAAAAAAAAAAAAAAAAARFh/9oADAMBAAIRAxEAPwBDu7eKaDHot1IF2RjWABRaT2UbUw5eU6ZZqrceABBI4PxCzPetXJQMX5BA2Rz+QjoqTRF+vULNjfUspAv3r2/cIRYI/9k=",
   tagline:
     "I build fast, accessible and good-looking web apps with React, Next.js and TypeScript — from Figma file to production.",
   summary:
