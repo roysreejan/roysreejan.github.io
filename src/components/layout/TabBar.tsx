@@ -141,7 +141,7 @@ export function TabBar() {
           onPointerMove={onBarMove}
           onPointerUp={onBarUp}
           onPointerCancel={onBarCancel}
-          className="relative flex max-w-full touch-pan-y items-center gap-0.5 overflow-x-auto rounded-full glass p-1 select-none motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-[cubic-bezier(0.32,0.72,0,1)] motion-safe:hover:scale-[1.04] motion-safe:data-[pressed=true]:scale-[1.05] md:gap-1 md:p-1.5"
+          className="relative flex max-w-full touch-pan-y items-center gap-0.5 overflow-x-auto overscroll-x-contain rounded-full scrollbar-none [&::-webkit-scrollbar]:hidden glass p-1 select-none motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-[cubic-bezier(0.32,0.72,0,1)] motion-safe:hover:scale-[1.04] motion-safe:data-[pressed=true]:scale-[1.05] md:gap-1 md:p-1.5"
         >
           <span
             ref={pillRef}

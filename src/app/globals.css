@@ -167,6 +167,10 @@
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 24px;
+    overflow-x: clip;
+    /* Reserve the scrollbar's width up front so content doesn't shift sideways
+       when the page grows tall enough to need one. */
+    scrollbar-gutter: stable;
   }
   body {
     @apply bg-ink font-sans text-fg antialiased;
