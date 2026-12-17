@@ -222,7 +222,8 @@ export default function HeroScene() {
   const colors = PALETTE[theme];
 
   return (
-    <Canvas camera={{ position: [0, 4.3, 5.8], fov: 42 }} dpr={[1, 2]} gl={{ antialias: true, alpha: true }} aria-hidden="true">
+    <div className="h-full w-full motion-safe:animate-fade-in">
+    <Canvas camera={{ position: [0, 4.3, 5.8], fov: 42 }} dpr={[1, 1.75]} gl={{ antialias: true, alpha: true }} aria-hidden="true">
       <ambientLight intensity={theme === "light" ? 1.1 : 0.55} />
       <directionalLight position={[3, 6, 4]} intensity={theme === "light" ? 1.6 : 1.4} />
       <pointLight position={[-4, 2, 3]} intensity={18} color={colors.glow} />
@@ -239,5 +240,6 @@ export default function HeroScene() {
         color={colors.shadow}
       />
     </Canvas>
+    </div>
   );
 }

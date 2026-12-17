@@ -1,20 +1,46 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { Icon } from "@/components/ui/Icon";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { navLinks } from "@/content/profile";
 import { cn } from "@/lib/cn";
 
 /**
- * Site navigation (replaces a traditional header), with a scroll-spy highlight and the theme toggle.
- * - md and up: floating tab bar centred at the bottom of the screen.
- * - Phones: a floating menu button bottom-right that opens a vertical menu card above it.
+ * Site navigation (replaces a traditional header): a floating glass tab bar at the bottom of the
+ * screen on every breakpoint, with a scroll-spy highlight, a sliding glass pill and the theme toggle.
+ * - Mouse: the pill previews (clear glass) the hovered tab and rests on the active section.
+ * - Touch: the pill previews the tab while it is pressed, then settles on it after the tap.
  */
 export function TabBar() {
   const [active, setActive] = useState<string>(navLinks[0].id);
-  const [open, setOpen] = useState(false);
-  const menuRef = useRef<HTMLDivElement>(null);
+  const [hovered, setHovered] = useState<string | null>(null);
+  const pillRef = useRef<HTMLSpanElement>(null);
+  const linkRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
+  const placed = useRef(false);
+  const lockRef = useRef(false);
+  const unlockTimer = useRef<number | undefined>(undefined);
+  // The sliding highlight follows the hovered/pressed tab and rests on the active section otherwise.
+  const target = hovered ?? active;
+
+  useLayoutEffect(() => {
+    const place = () => {
+      const el = linkRefs.current[target];
+      const pill = pillRef.current;
+      if (!el || !pill) return;
+      if (!placed.current) {
+        pill.style.transition = "none"; // first placement: jump, don't slide in from 0
+        placed.current = true;
+        requestAnimationFrame(() => (pill.style.transition = ""));
+      }
+      pill.style.width = `${el.offsetWidth}px`;
+      pill.style.height = `${el.offsetHeight}px`;
+      pill.style.transform = `translate(${el.offsetLeft}px, ${el.offsetTop}px)`;
+      pill.style.opacity = "1";
+    };
+    place();
+    window.addEventListener("resize", place);
+    return () => window.removeEventListener("resize", place);
+  }, [target]);
 
   useEffect(() => {
     const sections = navLinks
@@ -24,28 +50,35 @@ export function TabBar() {
     // A section is "active" when it crosses the middle band of the viewport.
     const observer = new IntersectionObserver(
       (entries) => {
+        if (lockRef.current) return; // a tab was clicked: ignore sections passed on the way
         for (const entry of entries) if (entry.isIntersecting) setActive(entry.target.id);
       },
       { rootMargin: "-45% 0px -50% 0px" },
     );
     sections.forEach((s) => observer.observe(s));
-    return () => observer.disconnect();
+
+    // Release the click lock once the smooth scroll has settled (no scroll event for 150ms).
+    const onScroll = () => {
+      if (!lockRef.current) return;
+      window.clearTimeout(unlockTimer.current);
+      unlockTimer.current = window.setTimeout(() => (lockRef.current = false), 150);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", onScroll);
+      window.clearTimeout(unlockTimer.current);
+    };
   }, []);
 
-  // Close the phone menu on Escape or a tap outside it.
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
-    const onPointer = (e: PointerEvent) => {
-      if (!menuRef.current?.contains(e.target as Node)) setOpen(false);
-    };
-    document.addEventListener("keydown", onKey);
-    document.addEventListener("pointerdown", onPointer);
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      document.removeEventListener("pointerdown", onPointer);
-    };
-  }, [open]);
+  // Clicking a tab jumps the highlight straight to it instead of following the scroll-spy.
+  const select = (id: string) => {
+    setActive(id);
+    setHovered(null);
+    lockRef.current = true;
+    window.clearTimeout(unlockTimer.current);
+    unlockTimer.current = window.setTimeout(() => (lockRef.current = false), 300);
+  };
 
   return (
     <>
@@ -56,78 +89,46 @@ export function TabBar() {
         Skip to content
       </a>
 
-      {/* md and up: floating tab bar */}
-      <nav
-        aria-label="Sections"
-        className="fixed inset-x-0 bottom-6 z-50 hidden justify-center px-3 md:flex"
-      >
-        <div className="flex max-w-full items-center gap-1 overflow-x-auto rounded-2xl border border-line-strong bg-glass p-1.5 shadow-[0_12px_40px_rgb(0_0_0/0.25)] backdrop-blur-xl">
+      <nav aria-label="Sections" className="fixed inset-x-0 bottom-4 z-50 flex justify-center px-3 md:bottom-6">
+        <div
+          onPointerLeave={() => setHovered(null)}
+          className="relative flex max-w-full items-center gap-0.5 overflow-x-auto rounded-full glass p-1 motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-[cubic-bezier(0.32,0.72,0,1)] motion-safe:hover:scale-[1.04] md:gap-1 md:p-1.5"
+        >
+          <span
+            ref={pillRef}
+            aria-hidden="true"
+            data-preview={hovered !== null && hovered !== active}
+            className="pointer-events-none absolute top-0 left-0 rounded-full border border-transparent bg-fg/12 opacity-0 shadow-[inset_0_1px_0_rgb(255_255_255/0.25),0_2px_8px_rgb(0_0_0/0.15)] data-[preview=true]:border-white/30 data-[preview=true]:bg-white/10 data-[preview=true]:shadow-[inset_0_1px_0_rgb(255_255_255/0.5),inset_0_0_12px_rgb(255_255_255/0.15)] light:data-[preview=true]:border-fg/20 light:data-[preview=true]:bg-fg/6 light:data-[preview=true]:shadow-[inset_0_1px_0_rgb(255_255_255/0.9),inset_0_0_12px_rgb(255_255_255/0.6),0_2px_10px_rgb(23_36_51/0.12)] data-[preview=true]:backdrop-blur-sm data-[preview=true]:backdrop-saturate-150 motion-safe:transition-[transform,width,height,background-color,border-color,box-shadow] motion-safe:duration-300 motion-safe:ease-[cubic-bezier(0.32,0.72,0,1)]"
+          />
           {navLinks.map((l) => {
             const isActive = active === l.id;
             return (
               <a
                 key={l.id}
+                ref={(el) => {
+                  linkRefs.current[l.id] = el;
+                }}
                 href={`#${l.id}`}
+                onClick={() => select(l.id)}
+                onPointerEnter={(e) => e.pointerType === "mouse" && setHovered(l.id)}
+                onPointerDown={(e) => e.pointerType !== "mouse" && setHovered(l.id)}
+                onPointerCancel={() => setHovered(null)}
+                onFocus={(e) => e.currentTarget.matches(":focus-visible") && setHovered(l.id)}
+                onBlur={() => setHovered(null)}
                 aria-current={isActive ? "location" : undefined}
                 className={cn(
-                  "flex min-h-10 shrink-0 items-center rounded-xl px-4 text-sm font-medium transition-colors",
-                  isActive ? "bg-fg/8 text-accent-soft" : "text-muted hover:text-heading",
+                  "relative flex min-h-10 shrink-0 items-center rounded-full px-2.5 text-[13px] font-medium transition-colors md:px-4 md:text-sm",
+                  isActive ? "text-accent-soft" : "text-muted hover:text-heading",
                 )}
               >
                 {l.label}
               </a>
             );
           })}
-          <span className="mx-1 h-6 w-px shrink-0 bg-line-strong" aria-hidden="true" />
-          <ThemeToggle className="size-10 shrink-0 rounded-xl border-0 bg-transparent hover:bg-fg/8" />
+          <span className="mx-0.5 h-6 w-px shrink-0 bg-line-strong md:mx-1" aria-hidden="true" />
+          <ThemeToggle className="size-10 shrink-0 rounded-full border-0 bg-transparent hover:bg-fg/8" />
         </div>
       </nav>
-
-      {/* Phones: menu button + vertical menu card */}
-      <div ref={menuRef} className="fixed right-4 bottom-4 z-50 md:hidden">
-        <nav
-          id="mobile-menu"
-          aria-label="Sections"
-          className={cn(
-            "absolute right-0 bottom-full mb-3 w-52 origin-bottom-right rounded-2xl border border-line-strong bg-surface p-2 shadow-[0_12px_40px_rgb(0_0_0/0.3)] motion-safe:transition-[opacity,scale] motion-safe:duration-200",
-            open ? "visible scale-100 opacity-100" : "invisible scale-95 opacity-0",
-          )}
-        >
-          <ul className="flex flex-col gap-0.5">
-            {navLinks.map((l) => {
-              const isActive = active === l.id;
-              return (
-                <li key={l.id}>
-                  <a
-                    href={`#${l.id}`}
-                    onClick={() => setOpen(false)}
-                    aria-current={isActive ? "location" : undefined}
-                    className={cn(
-                      "flex min-h-11 items-center rounded-xl px-3.5 text-[15px] transition-colors",
-                      isActive ? "bg-fg/8 text-accent-soft" : "text-heading hover:bg-fg/5",
-                    )}
-                  >
-                    {l.label}
-                  </a>
-                </li>
-              );
-            })}
-          </ul>
-          <div className="mt-1 border-t border-line pt-1">
-            <ThemeToggle className="size-11 rounded-xl border-0 bg-transparent hover:bg-fg/5" />
-          </div>
-        </nav>
-        <button
-          type="button"
-          onClick={() => setOpen((o) => !o)}
-          aria-expanded={open}
-          aria-controls="mobile-menu"
-          aria-label={open ? "Close menu" : "Open menu"}
-          className="grid size-13 place-items-center rounded-2xl border border-line-strong bg-glass text-heading shadow-[0_12px_40px_rgb(0_0_0/0.25)] backdrop-blur-xl transition-colors hover:border-accent-soft"
-        >
-          <Icon name={open ? "close" : "menu"} size={22} />
-        </button>
-      </div>
     </>
   );
 }
