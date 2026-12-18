@@ -10,7 +10,7 @@ Live at: [sreejanroy.me](https://sreejanroy.me)
 - Single-page portfolio: Intro, About, Career, Work and Contact sections
 - Interactive 3D keyboard in the hero, rendered with React Three Fiber (client-only, lazy-loaded)
 - Dark and light themes, chosen before first paint (no flash) and saved in `localStorage`
-- Floating bottom tab bar for navigation, sized to fit a 390px phone
+- Floating bottom tab bar (scroll-spy) with an Apple style liquid-glass pill: it glides smoothly with the cursor or finger, swells into a clear glass lens on hover (desktop) or press-and-slide (touch), and the tab under it takes the accent colour. Sized to fit a 390px phone
 - Project grid with tilt cards and per-project visuals
 - Scroll reveal and micro-interactions with Motion, honouring `prefers-reduced-motion`
 - Contact by email and social links, with copy-to-clipboard (no contact form)
@@ -57,7 +57,8 @@ roysreejan.github.io/
 │   ├── components/
 │   │   ├── layout/
 │   │   │   ├── Footer.tsx           # Site footer
-│   │   │   └── TabBar.tsx           # Floating bottom navigation
+│   │   │   ├── TabBar.tsx           # Floating bottom navigation (layout, scroll-spy)
+│   │   │   └── TabBarLens.tsx       # Glass pill for the tab bar
 │   │   │
 │   │   ├── sections/                # One file per page section
 │   │   │   ├── Hero.tsx             # Intro with 3D scene
@@ -99,6 +100,7 @@ roysreejan.github.io/
 │       ├── link.ts                  # New-tab props for external links
 │       ├── reveal-script.ts         # Reveal init script (server-safe)
 │       ├── theme.ts                 # useTheme / setTheme (client)
+│       ├── useGlassPill.ts          # Tab bar pill motion + pointer handling (client)
 │       └── theme-script.ts          # Theme init script (server-safe)
 │
 ├── AGENTS.md                        # Notes for AI coding agents
