@@ -46,6 +46,7 @@ export function useGlassPill({
   const targetRef = useRef(target);
   const pointerX = useRef<number | null>(null); // bar-relative x while hovering / pressing
   const pressedRef = useRef(false);
+  const settled = useRef<{ x: number; y: number } | null>(null); // where the mouse clicked: the lens stays down until the pointer moves on
   const pose = useRef<Pose | null>(null); // where the pill currently is
   const raf = useRef(0);
   const lastFrame = useRef(0);
@@ -121,17 +122,17 @@ export function useGlassPill({
     // smaller half-circle), so top and bottom join into one curve around the end.
     const W = bar.clientWidth;
     const R = corner;
-    const y0 = -0.5; // top rim line
-    const y1 = bar.clientHeight + 0.5; // bottom rim line
+    const y0 = 0.5; // top rim line (centre of the 1px rim border, which sits on the glass edge)
+    const y1 = bar.clientHeight - 0.5; // bottom rim line
     const crest = LENS_CROSS * 0.5 * p;
     const yt = y0 + crest;
     const yb = y1 - crest;
-    const ro = R + 0.5; // outer radius of the bar's ends
+    const ro = R - 0.5; // radius of the rim line at the bar ends
     const ri = ro - crest; // inner (bent) radius
     // The fill outline sits 1px outside the bar so the bar’s own antialiased edge is covered too.
-    const o0 = y0 - 1;
-    const o1 = y1 + 1;
-    const oo = ro + 1;
+    const o0 = y0 - 2;
+    const o1 = y1 + 2;
+    const oo = ro + 2;
     const endL = on && maskL === 0;
     const endR = on && maskR === W;
     const e = (r - l) * 0.26; // length of each ease
@@ -263,6 +264,12 @@ export function useGlassPill({
 
   const track = (e: React.PointerEvent<HTMLDivElement>) => {
     const x = barX(e.clientX);
+    if (settled.current) {
+      // After a click the pill rests inside the clicked item (no lens) until the pointer really moves.
+      const moved = Math.hypot(e.clientX - settled.current.x, e.clientY - settled.current.y) > 3;
+      if (!moved) return;
+      settled.current = null;
+    }
     pointerX.current = x;
     if (e.pointerType === "mouse" && !pressedRef.current) raise(); // desktop: hover is enough
     setHovered(itemAt(x));
@@ -270,6 +277,7 @@ export function useGlassPill({
   };
 
   const release = () => {
+    settled.current = null;
     pointerX.current = null;
     pressedRef.current = false;
     setPressed(false);
@@ -282,7 +290,16 @@ export function useGlassPill({
       if (e.pointerType === "mouse") release();
     },
     onPointerDown: (e: React.PointerEvent<HTMLDivElement>) => {
-      if (e.pointerType === "mouse") return; // desktop: hover drives the lens, clicks stay native
+      if (e.pointerType === "mouse") {
+        // desktop: hover drives the lens and clicks stay native; a click drops the lens into the item
+        settled.current = { x: e.clientX, y: e.clientY };
+        pointerX.current = null;
+        pressedRef.current = false;
+        setPressed(false);
+        setHovered(itemAt(barX(e.clientX)));
+        kick();
+        return;
+      }
       if (ignore && (e.target as HTMLElement).closest(ignore)) return;
       barRef.current?.setPointerCapture(e.pointerId);
       raise();

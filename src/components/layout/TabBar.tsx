@@ -87,7 +87,7 @@ export function TabBar() {
           ref={barRef}
           data-pressed={pressed}
           {...barProps}
-          className="relative flex max-w-full touch-pan-y items-center gap-0.5 rounded-full border border-transparent p-1 select-none motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-[cubic-bezier(0.32,0.72,0,1)] motion-safe:hover:scale-[1.04] motion-safe:data-[pressed=true]:scale-[1.05] md:gap-1 md:p-1.5 shadow-[0_12px_40px_rgb(0_0_0/0.25)] light:shadow-[0_0_0_1px_rgb(23_36_51/0.06),0_12px_40px_rgb(23_36_51/0.15)]"
+          className="group relative flex max-w-full touch-pan-y items-center gap-0.5 rounded-full border border-transparent p-1 select-none motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-[cubic-bezier(0.32,0.72,0,1)] motion-safe:hover:scale-[1.04] motion-safe:data-[pressed=true]:scale-[1.05] md:gap-1 md:p-1.5 shadow-[0_12px_40px_rgb(0_0_0/0.25)] light:shadow-[0_12px_40px_rgb(23_36_51/0.15)]"
         >
           <BarRim />
           <GlassPill pillRef={pillRef} preview={hovered !== null && hovered !== active} lens={pressed} />
