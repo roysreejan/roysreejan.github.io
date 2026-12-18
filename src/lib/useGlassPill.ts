@@ -137,8 +137,8 @@ export function useGlassPill({
     const e = (r - l) * 0.26; // length of each ease
     const k1 = (r - l) * 0.12;
     const k2 = (r - l) * 0.14;
-    // Inner (bent) line, and the bar outline it replaces; the fill between them is painted in the page
-    // colour, so outside the bent line the lens shows plain background.
+    // Inner (bent) line, and the bar outline it replaces; the region between them is cut out of the
+    // bar's glass, so outside the bent line the lens shows the page behind (through its own blur).
     let line = "";
     let outline = "";
     let line2 = "";
@@ -163,9 +163,15 @@ export function useGlassPill({
     const set = (name: string, d: string) => bar.querySelector(`[data-rim=${name}]`)?.setAttribute("d", d);
     set("top", line);
     set("bottom", line2);
-    // (Both ends covered: two closed loops, filled even-odd as the ring between them.)
-    set("top-fill", line && `${line} ${outline}`);
-    set("bottom-fill", line2 && `${line2} ${outline2}`);
+    const glass = bar.querySelector<HTMLElement>("[data-glass]");
+    if (glass) {
+      // Glass clip = the bar's own shape minus the cut regions (even-odd). Both ends covered: the cut
+      // is itself a ring of two closed loops, which even-odd also handles.
+      const h = bar.clientHeight;
+      const shape = `M${R} 0 L${W - R} 0 A${R} ${R} 0 0 1 ${W - R} ${h} L${R} ${h} A${R} ${R} 0 0 1 ${R} 0 Z`;
+      const cuts = [line && `${line} ${outline}`, line2 && `${line2} ${outline2}`].filter(Boolean).join(" ");
+      glass.style.clipPath = cuts ? `path(evenodd, "${shape} ${cuts}")` : "";
+    }
   };
 
   /** Start (or continue) the frame loop that eases the pill toward `goal()` until it settles. */

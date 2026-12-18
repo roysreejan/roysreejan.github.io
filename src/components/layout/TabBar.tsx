@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { BarRim, GlassPill } from "@/components/layout/TabBarLens";
+import { BarRim, BarRimLines, GlassPill } from "@/components/layout/TabBarLens";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { navLinks } from "@/content/profile";
 import { cn } from "@/lib/cn";
@@ -87,10 +87,11 @@ export function TabBar() {
           ref={barRef}
           data-pressed={pressed}
           {...barProps}
-          className="relative flex max-w-full touch-pan-y items-center gap-0.5 rounded-full glass p-1 select-none motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-[cubic-bezier(0.32,0.72,0,1)] motion-safe:hover:scale-[1.04] motion-safe:data-[pressed=true]:scale-[1.05] md:gap-1 md:p-1.5 border-transparent! shadow-[inset_0_0_18px_rgb(255_255_255/0.05),0_12px_40px_rgb(0_0_0/0.25)]! light:shadow-[inset_0_0_18px_rgb(255_255_255/0.35),0_12px_40px_rgb(23_36_51/0.15)]!"
+          className="relative flex max-w-full touch-pan-y items-center gap-0.5 rounded-full border border-transparent p-1 select-none motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-[cubic-bezier(0.32,0.72,0,1)] motion-safe:hover:scale-[1.04] motion-safe:data-[pressed=true]:scale-[1.05] md:gap-1 md:p-1.5 shadow-[0_12px_40px_rgb(0_0_0/0.25)] light:shadow-[0_0_0_1px_rgb(23_36_51/0.06),0_12px_40px_rgb(23_36_51/0.15)]"
         >
           <BarRim />
           <GlassPill pillRef={pillRef} preview={hovered !== null && hovered !== active} lens={pressed} />
+          <BarRimLines />
           {navLinks.map((l, i) => (
             <a
               key={l.id}
@@ -112,7 +113,7 @@ export function TabBar() {
               {l.label}
             </a>
           ))}
-          <span className="mx-0.5 h-6 w-px shrink-0 bg-line-strong md:mx-1" aria-hidden="true" />
+          <span className="relative mx-0.5 h-6 w-px shrink-0 bg-line-strong md:mx-1" aria-hidden="true" />
           <span
             ref={itemRef(THEME)}
             data-theme-slot
