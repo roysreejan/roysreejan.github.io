@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { BarRim, BarRimLines, GlassPill } from "@/components/layout/TabBarLens";
+import { Icon } from "@/components/ui/Icon";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { navLinks } from "@/content/profile";
 import { cn } from "@/lib/cn";
@@ -82,7 +83,7 @@ export function TabBar() {
         Skip to content
       </a>
 
-      <nav aria-label="Sections" className="fixed inset-x-0 bottom-4 z-50 flex justify-center px-3 md:bottom-6">
+      <nav aria-label="Sections" className="fixed inset-x-0 bottom-[max(1rem,env(safe-area-inset-bottom))] z-50 flex justify-center px-3 md:bottom-6">
         <div
           ref={barRef}
           data-pressed={pressed}
@@ -101,8 +102,9 @@ export function TabBar() {
               onFocus={(e) => e.currentTarget.matches(":focus-visible") && setHovered(l.id)}
               onBlur={() => setHovered(null)}
               aria-current={active === l.id ? "location" : undefined}
+              aria-label={l.label}
               className={cn(
-                "relative flex min-h-10 shrink-0 items-center rounded-full px-2.5 text-[13px] font-medium transition-[color,transform] duration-300 md:px-4 md:text-sm",
+                "relative flex min-h-11 shrink-0 items-center justify-center rounded-full px-3.5 text-[13px] font-medium transition-[color,transform] duration-300 md:px-4 md:text-sm",
                 // Whichever tab the pointer/finger is on takes the accent colour (green dark / blue light);
                 // the active tab keeps it only while nothing else is hovered.
                 (hovered ?? active) === l.id ? "text-accent-soft" : "text-muted",
@@ -110,7 +112,8 @@ export function TabBar() {
                 !ready && i === 0 && "bg-fg/12 shadow-[inset_0_1px_0_rgb(255_255_255/0.25),0_2px_8px_rgb(0_0_0/0.15)]",
               )}
             >
-              {l.label}
+              <Icon name={l.icon} size={20} className="md:hidden" />
+              <span className="hidden md:inline">{l.label}</span>
             </a>
           ))}
           <span className="relative mx-0.5 h-6 w-px shrink-0 bg-line-strong md:mx-1" aria-hidden="true" />
@@ -118,11 +121,11 @@ export function TabBar() {
             ref={itemRef(THEME)}
             data-theme-slot
             data-pill-pad={16}
-            className="relative flex w-10 shrink-0 justify-center rounded-full"
+            className="relative flex w-11 shrink-0 justify-center rounded-full"
           >
             <ThemeToggle
               highlighted={(hovered ?? active) === THEME}
-              className="size-10 shrink-0 rounded-full border-0 bg-transparent"
+              className="size-11 shrink-0 rounded-full border-0 bg-transparent"
             />
           </span>
         </div>

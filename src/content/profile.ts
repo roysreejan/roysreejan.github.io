@@ -26,11 +26,11 @@ export const profile = {
 
 /** Sections shown in the floating tab bar, in page order. `id` must match the section's id. */
 export const navLinks = [
-  { label: "Intro", id: "top" },
-  { label: "About", id: "about" },
-  { label: "Career", id: "experience" },
-  { label: "Work", id: "work" },
-  { label: "Contact", id: "contact" },
+  { label: "Intro", icon: "home", id: "top" },
+  { label: "About", icon: "user", id: "about" },
+  { label: "Career", icon: "briefcase", id: "experience" },
+  { label: "Work", icon: "code", id: "work" },
+  { label: "Contact", icon: "mail", id: "contact" },
 ] as const;
 
 export const stats = [
