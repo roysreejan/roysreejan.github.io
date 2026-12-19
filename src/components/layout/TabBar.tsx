@@ -88,7 +88,7 @@ export function TabBar() {
           ref={barRef}
           data-pressed={pressed}
           {...barProps}
-          className="group relative flex max-w-full touch-pan-y items-center gap-0.5 rounded-full border border-transparent p-1 select-none motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-[cubic-bezier(0.32,0.72,0,1)] motion-safe:hover:scale-[1.04] motion-safe:data-[pressed=true]:scale-[1.05] md:gap-1 md:p-1.5 shadow-[0_12px_40px_rgb(0_0_0/0.25)] light:shadow-[0_12px_40px_rgb(23_36_51/0.15)]"
+          className="group relative flex max-w-full touch-pan-y items-center gap-0.5 rounded-full border border-transparent p-1.5 select-none motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-[cubic-bezier(0.32,0.72,0,1)] motion-safe:hover:scale-[1.04] motion-safe:data-[pressed=true]:scale-[1.05] md:gap-1 md:p-1.5 shadow-[0_12px_40px_rgb(0_0_0/0.25)] light:shadow-[0_12px_40px_rgb(23_36_51/0.15)]"
         >
           <BarRim />
           <GlassPill pillRef={pillRef} preview={hovered !== null && hovered !== active} lens={pressed} />
@@ -104,7 +104,7 @@ export function TabBar() {
               aria-current={active === l.id ? "location" : undefined}
               aria-label={l.label}
               className={cn(
-                "relative flex min-h-11 shrink-0 items-center justify-center rounded-full px-3.5 text-[13px] font-medium transition-[color,transform] duration-300 md:px-4 md:text-sm",
+                "relative flex min-h-12 min-[420px]:min-h-13 shrink-0 items-center justify-center rounded-full px-3.5 min-[390px]:px-4 min-[420px]:px-4.5 text-[13px] font-medium transition-[color,transform] duration-300 md:px-4 md:text-sm",
                 // Whichever tab the pointer/finger is on takes the accent colour (green dark / blue light);
                 // the active tab keeps it only while nothing else is hovered.
                 (hovered ?? active) === l.id ? "text-accent-soft" : "text-muted",
@@ -112,7 +112,7 @@ export function TabBar() {
                 !ready && i === 0 && "bg-fg/12 shadow-[inset_0_1px_0_rgb(255_255_255/0.25),0_2px_8px_rgb(0_0_0/0.15)]",
               )}
             >
-              <Icon name={l.icon} size={20} className="md:hidden" />
+              <Icon name={l.icon} size={22} className="md:hidden" />
               <span className="hidden md:inline">{l.label}</span>
             </a>
           ))}
@@ -121,11 +121,11 @@ export function TabBar() {
             ref={itemRef(THEME)}
             data-theme-slot
             data-pill-pad={16}
-            className="relative flex w-11 shrink-0 justify-center rounded-full"
+            className="relative flex w-12 min-[420px]:w-13 shrink-0 justify-center rounded-full"
           >
             <ThemeToggle
               highlighted={(hovered ?? active) === THEME}
-              className="size-11 shrink-0 rounded-full border-0 bg-transparent"
+              className="size-12 min-[420px]:size-13 shrink-0 rounded-full border-0 bg-transparent"
             />
           </span>
         </div>
