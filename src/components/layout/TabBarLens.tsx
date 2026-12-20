@@ -19,7 +19,7 @@ export function BarRim() {
       />
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 rounded-full border border-white/20 shadow-[inset_0_1px_0_rgb(255_255_255/0.35)] motion-safe:transition-[border-color,box-shadow] motion-safe:duration-300 group-data-[pressed=true]:border-white/40 group-data-[pressed=true]:shadow-none! light:group-data-[pressed=true]:border-fg/25! mask-[linear-gradient(to_right,#000_var(--lens-l,0px),transparent_var(--lens-l,0px),transparent_var(--lens-r,0px),#000_var(--lens-r,0px))] light:border-white/70 light:shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_0_0_1px_rgb(23_36_51/0.06)]"
+        className="pointer-events-none absolute inset-0 rounded-full border border-white/20 shadow-[inset_0_1px_0_rgb(255_255_255/0.35)] motion-safe:transition-[border-color,box-shadow] motion-safe:duration-300 group-data-[pressed=true]:border-white/40 group-data-[pressed=true]:shadow-none! light:group-data-[pressed=true]:border-fg/25! mask-[linear-gradient(to_right,#000_var(--lens-l,0px),transparent_var(--lens-l,0px),transparent_var(--lens-r,0px),#000_var(--lens-r,0px))] light:border-fg/12 light:shadow-[inset_0_1px_0_rgb(255_255_255/0.45)]"
       />
     </>
   );
