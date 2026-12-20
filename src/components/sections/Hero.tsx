@@ -52,7 +52,7 @@ export function Hero() {
               key={c.text}
               aria-hidden="true"
               style={{ animationDelay: c.delay }}
-              className={`absolute hidden animate-float rounded-2xl border border-line-strong bg-glass px-4 py-2.5 font-mono text-sm backdrop-blur-md sm:block ${c.className}`}
+              className={`absolute animate-float glass rounded-xl px-2.5 py-1.5 font-mono text-[11px] sm:rounded-2xl sm:px-4 sm:py-2.5 sm:text-sm ${c.className}`}
             >
               {c.text}
             </span>
@@ -61,7 +61,7 @@ export function Hero() {
 
         <div className="flex flex-col gap-7">
           <Reveal on="load" variant="left" index={0} className="self-start">
-            <div className="inline-flex items-center gap-2.5 rounded-full border border-line px-3.5 py-2 font-mono text-xs tracking-[0.09em] text-soft uppercase">
+            <div className="inline-flex items-center gap-2.5 glass rounded-full px-3.5 py-2 font-mono text-xs tracking-[0.09em] text-soft uppercase">
               <span className="size-2 rounded-full bg-online shadow-[0_0_12px_var(--online)]" />
               {profile.role}
               <span className="hidden sm:inline">· {profile.location}</span>

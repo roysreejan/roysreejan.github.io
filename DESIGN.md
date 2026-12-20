@@ -101,7 +101,7 @@ Headings end with a full stop (`Things I've built.`). The hero name ends with an
   padding `px-7` mobile, `md:px-10` (hero) or `md:px-0` (sections).
 - **No top header.** Navigation is the floating `TabBar` at the bottom centre (a bottom-right menu button on phones); keep ~112px of
   bottom padding at the end of the page (footer `pb-28`) so it never covers content.
-- Section rhythm: `py-24 md:py-32` on every `Section` (gap between sections 192px phones, 256px md+). Don't override a section's vertical padding, so the gaps stay equal.
+- Section rhythm: `py-14 md:py-32` on every `Section` (gap between sections 112px phones, 256px md+). Don't override a section's vertical padding, so the gaps stay equal.
 - Grids: bento grid in About (`lg:grid-cols-4`), 2-column split for heading/intro and contact,
   `[0.8fr_1.6fr]` for experience (sticky left column on `lg`).
 - Gaps inside cards: `gap-3.5`–`gap-6`; between cards: `gap-4` (grids) / `gap-5` (timeline).

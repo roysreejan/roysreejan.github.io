@@ -48,11 +48,14 @@ export function ProjectGrid() {
           // The li itself animates (no extra wrapper), so the grid keeps stretching cards to equal height.
           <Reveal as="li" key={p.title} variant={CARD_VARIANTS[i % 3]} index={Math.floor(i / 3)}>
             <TiltCard max={4} className="flex flex-col overflow-hidden rounded-2xl border border-line bg-surface transition-colors hover:border-line-strong">
-              <div className="border-b border-line">
+              <div className="relative border-b border-line">
                 <ProjectVisual visual={p.visual} />
+                {/* Category label as a glass chip over the screenshot. */}
+                <span className="glass absolute bottom-3 left-3 rounded-full px-3 py-1.5 font-mono text-[11px] tracking-[0.12em] text-heading uppercase bg-ink/65! shadow-none!">
+                  {p.label}
+                </span>
               </div>
               <div className="flex flex-1 flex-col gap-3 p-5">
-                <span className="font-mono text-[11px] tracking-[0.12em] text-subtle uppercase">{p.label}</span>
                 <h3 className="font-display text-[22px] font-medium tracking-tight text-heading">{p.title}</h3>
                 <p className="text-sm leading-relaxed text-muted">{p.description}</p>
                 <p className="font-mono text-xs text-subtle">{p.stack.join(" · ")}</p>

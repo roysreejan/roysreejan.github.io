@@ -33,10 +33,10 @@ export const experience: Experience[] = [
     points: [
       "Developed and maintained reusable React.js components using modern JavaScript (ES6+).",
       "Integrated RESTful APIs to build dynamic, responsive and interactive interfaces.",
-      "Optimised frontend performance, SEO and accessibility.",
+      "Optimised frontend performance, SEO and accessibility to deliver a faster, more inclusive experience for users.",
       "Worked in Agile/Scrum with Git best practices and code reviews.",
     ],
-    tags: ["React", "REST APIs", "SEO & a11y"],
+    tags: ["React", "Next.js", "REST APIs", "SEO & a11y"],
   },
   {
     company: "HelloTask Platform Ltd.",
@@ -45,10 +45,10 @@ export const experience: Experience[] = [
     summary: "Responsive UI from Figma, cross-device fixes and tighter API integration.",
     points: [
       "Built and maintained responsive UI components using React.js and Tailwind CSS.",
-      "Debugged and fixed UI inconsistencies across devices.",
+      "Debugged and fixed UI inconsistencies across devices to keep the experience consistent on every screen size.",
       "Worked with backend developers to optimise API integration and performance.",
       "Implemented styling and layout improvements from Figma designs.",
     ],
-    tags: ["React", "Tailwind CSS", "Figma → code"],
+    tags: ["React", "Next.js", "Tailwind CSS", "Figma → code"],
   },
 ];
