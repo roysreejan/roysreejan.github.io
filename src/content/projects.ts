@@ -8,7 +8,7 @@ export type ProjectVisual = { src: string; alt: string };
 
 export type Project = {
   title: string;
-  /** Small mono label above the title, e.g. "FULL-STACK · LIVE". */
+  /** Small mono label above the title, year always last, e.g. "Full-stack · Live · 2025". */
   label: string;
   category: ProjectCategory;
   description: string;
@@ -29,7 +29,7 @@ export const projectFilters: { id: "all" | ProjectCategory; label: string }[] = 
 export const projects: Project[] = [
   {
     title: "PhotoFlow",
-    label: "Full-stack · Personal · Live",
+    label: "Full-stack · Live · 2025",
     category: "personal",
     description:
       "A full-stack social media app where people share photos, connect with others, and interact through likes and comments.",
@@ -41,8 +41,21 @@ export const projects: Project[] = [
     },
   },
   {
+    title: "Cloud Crate",
+    label: "Full-stack · Live · 2025",
+    category: "personal",
+    description:
+      "A Google Drive style file storage app with nested folders, file previews, sharing by email or public link, a trash bin and a per-user storage quota.",
+    stack: ["Next.js", "Hono", "MongoDB", "Better Auth", "Pinata", "TanStack Query"],
+    visual: { src: "/images/projects/cloud-crate.jpg", alt: "Cloud Crate sign-in screen with Google sign-in" },
+    links: {
+      live: "https://cloud-crates.vercel.app",
+      source: "https://github.com/roysreejan/cloud-crate",
+    },
+  },
+  {
     title: "E-Commerce Platform",
-    label: "Professional · E-commerce",
+    label: "Professional · E-commerce · 2026",
     category: "professional",
     description:
       "A scalable e-commerce application with authentication, onboarding, product management and seamless API integration.",
@@ -51,7 +64,7 @@ export const projects: Project[] = [
   },
   {
     title: "Food Delivery Platform",
-    label: "Professional · Food ordering",
+    label: "Professional · Food ordering · 2026",
     category: "professional",
     description:
       "A responsive food ordering platform — UI improvements, bug fixes and performance optimisation across the ordering flow.",
@@ -60,7 +73,7 @@ export const projects: Project[] = [
   },
   {
     title: "Learning Management System",
-    label: "Professional · EdTech",
+    label: "Professional · EdTech · 2026",
     category: "professional",
     description:
       "An online learning platform with course management, lesson delivery, authentication and API integration.",
@@ -69,7 +82,7 @@ export const projects: Project[] = [
   },
   {
     title: "Digital Workflow Platform",
-    label: "Professional · Business tools",
+    label: "Professional · Business tools · 2026",
     category: "professional",
     description:
       "A business workflow application with secure authentication, pricing configuration, analytics and responsive interfaces.",
@@ -78,7 +91,7 @@ export const projects: Project[] = [
   },
   {
     title: "ShopNex",
-    label: "Frontend · 2025 · Live",
+    label: "Frontend · Live · 2025",
     category: "personal",
     description:
       "An e-commerce storefront with product listings, product detail pages, a shopping cart and contact page, animated with Framer Motion.",
@@ -91,7 +104,7 @@ export const projects: Project[] = [
   },
   {
     title: "Estate",
-    label: "Frontend · 2025 · Live",
+    label: "Frontend · Live · 2025",
     category: "personal",
     description:
       "A real-estate site that showcases properties in a responsive slider, with testimonials and a working contact form via Web3Forms.",
@@ -104,7 +117,7 @@ export const projects: Project[] = [
   },
   {
     title: "Quantro",
-    label: "Landing page · 2025 · Live",
+    label: "Landing page · Live · 2025",
     category: "personal",
     description:
       "A responsive business landing page with smooth animations, Swiper carousels and a pricing section that adjusts to the product count.",
@@ -113,20 +126,6 @@ export const projects: Project[] = [
     links: {
       live: "https://quantro.vercel.app/",
       source: "https://github.com/roysreejan/quantro",
-    },
-  },
-  {
-    title: "Mini E-Commerce",
-    label: "Full-stack · 2025 · Live",
-    category: "personal",
-    description:
-      "A small store with a persistent cart, cart sidebar and validated checkout, backed by its own Express and MongoDB API for products and cart management.",
-    stack: ["Next.js", "TypeScript", "Zustand", "React Query", "Express.js", "MongoDB"],
-    visual: { src: "/images/projects/mini-ecommerce.jpg", alt: "Mini E-Commerce product grid with prices and add-to-cart buttons" },
-    links: {
-      live: "https://mini-e-com-console.vercel.app",
-      source: "https://github.com/roysreejan/mini-e-com-console",
-      api: "https://github.com/roysreejan/mini-e-com-core",
     },
   },
   {
